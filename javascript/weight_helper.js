@@ -1,84 +1,2053 @@
-"use strict";(()=>{var S={lora:"lora",lycoris:"lycoris",Unknown:"Unknown"},y={SD:"SD",SDXL:"SDXL",Flux:"Flux",Unknown:"Unknown"},P={te:"te",unet:"unet",start:"start",stop:"stop",step:"step",lbw:"lbw",lbwe:"lbwe"},m={TENC:"TEnc",UNET:"UNet",START:"Start",STOP:"Stop",LBW:"LBW"};var De={STABLE_DIFFUSION:["BASE","IN00","IN01","IN02","IN03","IN04","IN05","IN06","IN07","IN08","IN09","IN10","IN11","M00","OUT00","OUT01","OUT02","OUT03","OUT04","OUT05","OUT06","OUT07","OUT08","OUT09","OUT10","OUT11"],BLACK_FOREST_LABS:["CLIP","T5","IN","D00","D01","D02","D03","D04","D05","D06","D07","D08","D09","D10","D11","D12","D13","D14","D15","D16","D17","D18","S00","S01","S02","S03","S04","S05","S06","S07","S08","S09","S10","S11","S12","S13","S14","S15","S16","S17","S18","S19","S20","S21","S22","S23","S24","S25","S26","S27","S28","S29","S30","S31","S32","S33","S34","S35","S36","S37","OUT"]},ne={[y.SD]:De.STABLE_DIFFUSION,[y.SDXL]:De.STABLE_DIFFUSION,[y.Flux]:De.BLACK_FOREST_LABS,[y.Unknown]:[]},rt={[y.SD]:{[S.lora]:[1,0,1,1,0,1,1,0,1,1,0,0,0,1,0,0,0,1,1,1,1,1,1,1,1,1],[S.lycoris]:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[S.Unknown]:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},[y.SDXL]:{[S.lora]:[1,0,0,0,0,1,1,0,1,1,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0,0],[S.lycoris]:[1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0],[S.Unknown]:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},[y.Flux]:{[S.lora]:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[S.lycoris]:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[S.Unknown]:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},[y.Unknown]:{[S.lora]:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[S.lycoris]:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[S.Unknown]:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},nt={[y.SD]:{[S.lora]:"XYZ(17)",[S.lycoris]:"XYZ(26)",[S.Unknown]:"XYZ(26)"},[y.SDXL]:{[S.lora]:"XYZ(12)",[S.lycoris]:"XYZ(20)",[S.Unknown]:"XYZ(26)"},[y.Flux]:{[S.lora]:"XYZ(19)",[S.lycoris]:"XYZ(19)",[S.Unknown]:"XYZ(19)"},[y.Unknown]:{[S.lora]:"XYZ(17)",[S.lycoris]:"XYZ(26)",[S.Unknown]:"XYZ(26)"}},K={"":y.Unknown,SD:y.SD,SDXL:y.SDXL,Flux:y.Flux},J={"":S.Unknown,"LoRA(LierLa)":S.lora,"LyCORIS,etc":S.lycoris},be="./file=html/card-no-preview.png";var ye={[m.TENC]:{min:0,max:0,default:1,step:.5},[m.UNET]:{min:0,max:0,default:0,step:.5},[m.START]:{min:0,max:0,default:0,step:1},[m.STOP]:{min:0,max:0,default:0,step:1},[m.LBW]:{min:0,max:0,default:1,step:.5}},st={[y.SD]:{[S.lora]:[["BASE","IN01-IN04","IN05-IN08","M00","OUT03-OUT06","OUT07-OUT11"]],[S.lycoris]:[["BASE","IN00-IN05","IN06-IN11","M00","OUT00-OUT05","OUT06-OUT11"]],[S.Unknown]:[[]]},[y.SDXL]:{[S.lora]:[["BASE","IN04-IN08","M00","OUT00-OUT05"]],[S.lycoris]:[["BASE","IN00-IN03","IN04-IN08","M00","OUT00-OUT03","OUT04-OUT08"]],[S.Unknown]:[[]]},[y.Flux]:{[S.lora]:[["CLIP","T5","IN","OUT"],["D00-D18"],["S00-S18"],["S19-S37"]],[S.lycoris]:[["CLIP","T5","IN","OUT"],["D00-D18"],["S00-S18"],["S19-S37"]],[S.Unknown]:[[]]},[y.Unknown]:{[S.lora]:[[]],[S.lycoris]:[[]],[S.Unknown]:[[]]}};function at(){let e=/((BASE|MID|M00|CLIP|T5|(IN|OUT|D|S)[0-9]{2}(-(IN|OUT|D|S)[0-9]{2})?) *(, *|$))+/;for(let t of Object.values(K))if(!(t===y.Unknown||t===y.Flux)){for(let o of Object.values(J))if(o!==S.Unknown)try{let r=opts[`weight_helper_LBW_${t}_${o}_block_points`];if(r=r.replace("MID","M00"),e.exec(r)){let n=r.split(",").map(a=>a.trim().replace(/\d+/g,s=>s.length===1?`0${s}`:s));st[t][o]=[n]}}catch(r){console.warn(`${t}_${o} block definition format is invalid.`,r)}}for(let t of[m.TENC,m.UNET,m.LBW])ye[t].min=+opts[`weight_helper_${t}_min`],ye[t].max=+opts[`weight_helper_${t}_max`],ye[t].step=+opts[`weight_helper_${t}_step`]}function T(e){return ye[e]}function we(e){return e in ne?ne[e]:ne[y.Unknown]}function Q(e,t){let o=V(e,t);return ne[e||y.Unknown].filter((r,n)=>o[n]===1)}function V(e,t){return rt[e||y.Unknown][t||S.Unknown]}function N(e,t){return st[e||y.Unknown][t||S.Unknown]}function it(e,t){return nt[e||y.Unknown][t||S.Unknown]}var A={},E={};function O(e){return A[e]??[]}function ee(e,t){t={loraParams:t.loraParams,selectedLoraBlockType:t.selectedLoraBlockType,selectedModelType:t.selectedModelType},e in A?(A[e]=A[e].filter(o=>o.loraParams!==t.loraParams),A[e].push(t)):A[e]=[t]}function lt(e){if(e in A){let t=E[e];A[e]=A[e].filter(o=>t&&t.has(o.loraParams))}}function ct(e,t){e in E?E[e].add(t):E[e]=new Set([t])}function gt(e,t){e in E&&E[e].delete(t)}function U(e,t){return e in E?E[e].has(t):!1}function dt(){localStorage.setItem("wh://histories",JSON.stringify(A));let e={};for(let t in E)e[t]=Array.from(E[t]);localStorage.setItem("wh://locks",JSON.stringify(e))}function pt(){let e=localStorage.getItem("wh://histories");e&&(A=JSON.parse(e));let t=localStorage.getItem("wh://locks");if(t){let o=JSON.parse(t);for(let r in o)E[r]=new Set(o[r])}}function G(e,t,o,r){let n=new Set(Q(e,t)),a=Object.entries(r).filter(([l])=>n.has(l)).map(l=>l[1].value).join(","),s=Object.entries(o).find(([,l])=>l===a);return s?s[0]:""}function Te(e){let t,o=typeof window.TAC_CFG<"u"&&window.TAC_CFG,r,n=typeof window.pilotIsActive<"u"&&window.pilotIsActive;try{o&&(t=window.TAC_CFG.activeIn.global,window.TAC_CFG.activeIn.global=!1),n&&(r=window.pilotIsActive,window.pilotIsActive=!1),e()}finally{o&&(window.TAC_CFG.activeIn.global=t),n&&(window.pilotIsActive=r)}}var ht={},ut={};function ft(e){return ht[e]}function mt(e,t){ht[e]={metadataState:t.metadataState,selectedLoraBlockType:t.weightState.selectedLoraBlockType,selectedModelType:t.weightState.selectedModelType,usingBlocks:t.usingBlocks}}function St(e){return ut[e]}function bt(e,t){ut[e]=t}var yt,wt,Tt,Mt,kt,xt={},vt=0;function se(){return yt}function Lt(e){yt=e}function ae(){return wt}function Ct(e){wt=e}function He(){return Tt}function $t(e){Tt=e}function Re(){return Mt}function Me(e){Mt=e}function _t(){return kt}function Bt(e){kt=e}function ke(){return vt||0}function At(e){vt=+gradioApp().querySelector(`div:is([id^='tab_${e}'][class*='tabitem'])`).querySelector('div:is([id$="_steps"]) input[type=number]').value}function $(e,t){return xt[e||y.Unknown][t||S.Unknown]}function Et(e){let n=(gradioApp().querySelector(`div:is([id^='tab_${e}'][class*='tabitem'])`).querySelector("#lbw_ratiospreset textarea").value??"").split(`
-`).filter(s=>s.trim()!==""),a={};for(let s of Object.values(y)){a[s]={};for(let l of Object.values(S)){let i={},g={};a[s][l]=i;let u=V(s,l).filter(c=>c==1).length;for(let c of n){let h=c.split(":");h.length==2&&h[1].split(",").length==u&&(i[h[0]]=h[1],g[h[1]]=h[0])}}}xt=a}var Pt=e=>e.toLowerCase(),z=e=>e?"":"display: none",D=e=>e?"":"visibility: hidden",I=(e,t=void 0)=>{if(e.uiState.isWaiting)return!0;switch(t){case m.TENC:case m.UNET:case m.START:case m.STOP:case void 0:return!1}return e.usingBlocks!==void 0&&!e.usingBlocks.has(t)};function xe(e){let t=[];return e.split(",").map(o=>o.trim()).forEach(o=>{let r=o.match(/^([A-Z]+)(\d+)-\1(\d+)$/);if(!r){t.push(o);return}let[,n,a,s]=r,l=parseInt(a),i=parseInt(s),g=l;for(;t.push(`${n}${g.toString().padStart(2,"0")}`),g!=i;)g+=l<i?1:-1}),t}var wo=/<(lora|lyco):([^:]+):([^>]+)>/;function It(e){let t=e.target;if(!opts.weight_helper_enabled)return;let o=window.getSelection()?.toString();if(o)return;let r=t.value,n=t.selectionStart,a=r.lastIndexOf("<",n-1),s=r.indexOf(">",n);if(a<0||s<0||(o=r.substring(a,s+1),(o.match(/</g)||[]).length!=1||(o.match(/>/g)||[]).length!=1))return;n=a;let l=wo.exec(o);if(l){e.preventDefault();let i=l[1].toLowerCase(),g=l[2],u=l[3],c=t.closest("[id^='tab_'][class*='tabitem']").id.split("_")[1],h=n+l.index,p=h+l.input.trim().length;return{tabId:c,textarea:t,selectionStart:h,selectionEnd:p,namespace:i,loraName:g,loraParams:u,top:e.pageY+15,left:e.pageX}}}function X(e){let t=ae(),o=He(),r=Re();t.value=t.value.substring(0,o)+e+t.value.substring(r),Me(o+e.length)}function To(e){Te(()=>{let t=ae(),o=He(),r=Re();t.focus(),t.setSelectionRange(o,r),document.execCommand("insertText",!1,e)})}function _(e,t){let o=String(t.weights[m.TENC].value),r=0,n=0;for(let p of[m.UNET]){let w=t.weights[p],b=T(p).default,f=+w.value;(w.checkState||w.checkState===void 0&&f!=b)&&(n===r?o+=`:${f}`:o+=`:${Pt(p)}=${f}`,r++),n++}let a=T(m.START).default,s=t.weights[m.START].value,l=T(m.STOP).default,i=t.weights[m.STOP].value;i<0&&(i=T(m.STOP).default),s!=a&&i!=l?o+=`:step=${s}-${i}`:s!=a?o+=`:start=${s}`:i!=l&&(o+=`:stop=${i}`);let{selectedModelType:g,selectedLoraBlockType:u}=t,c=t.xyzMode,h=o;if(c)o+=":lbw=XYZ",h+=":lbw=XYZ";else if(g!==y.Unknown){let p=V(g,u).map((b,f)=>{if(b===1)return t.weights[we(g)[f]]}).filter(b=>b!==void 0),w=T(m.LBW).default;if(!p.every(b=>b.value===w)){let b=p.map(C=>C.value).join(",");o+=`:lbw=${b}`;let f=$(g,u),M=Object.entries(f).find(([,C])=>b===C);M?h+=`:lbw=${M[0]}`:h+=`:lbw=${b}`}}return t.lbwe&&(o+=`:lbwe=${t.lbwe}`,h+=`:lbwe=${t.lbwe}`),{loraParams:o,loraDefine:`<lora:${e}:${h}>`}}function le(e,t=!1){let o=_(e.loraName,e.weightState);opts.weight_helper_using_execCommand?e.srcLoraParams!==o.loraParams&&To(o.loraDefine):t&&X(_t()),mt(e.loraName,e),e.weightState.xyzMode||ee(e.loraName,{loraParams:o.loraParams,...e.weightState}),dt()}var d,ve=[],Le=[];function v(){ve.forEach(e=>e(d))}function Mo(e){Le.forEach(t=>t(e))}function Wt(e){return ve.push(e),()=>{let t=ve.indexOf(e);t>-1&&ve.splice(t,1)}}function Nt(e){return Le.push(e),()=>{let t=Le.indexOf(e);t>-1&&Le.splice(t,1)}}function L(){return d}function Ut(e){d=e,v()}function Dt(e){d=e,v()}function Ot(e){d=e,v()}function Ht(e,t){Mo({top:e,left:t})}function Ce(e){let t={...d,metadataState:{...d.metadataState,algorithm:e.algorithm||"Unknown",baseModel:e.baseModel||"Unknown",modelType:e.modelType||"Unknown"},weightState:{...d.weightState,selectedModelType:e.selectedModelType,weights:e.weights},blockGroups:e.blockGroups,lbwPresets:e.lbwPresets,uiState:{...d.uiState,isWaiting:!1}};e.usingBlocks===null?t.usingBlocks=void 0:e.usingBlocks&&(t.usingBlocks=new Set(e.usingBlocks)),d=t,v()}function ce(e){d={...d,uiState:{...d.uiState,isWaiting:e}},v()}function Ve(e){let t={...d,weightState:{...d.weightState,selectedLoraBlockType:e.selectedLoraBlockType,selectedModelType:e.selectedModelType,weights:e.weights},blockGroups:e.blockGroups,lbwPresets:e.lbwPresets};opts.weight_helper_using_execCommand||X(_(t.loraName,t.weightState).loraDefine),d=t,v()}function Rt(){let e={...d,weightState:{...d.weightState,xyzMode:!d.weightState.xyzMode}};opts.weight_helper_using_execCommand||X(_(e.loraName,e.weightState).loraDefine),d=e,v()}function Vt(e){let t={...d.weightState,weights:{...d.weightState.weights,...e.weights}},o=_(d.loraName,t),r=U(d.loraName,o.loraParams),n={...d,weightState:t,preset:e.preset,lock:r};opts.weight_helper_using_execCommand||X(o.loraDefine),d=n,v()}function Gt(){let e=_(d.loraName,d.weightState).loraParams,t=U(d.loraName,e);t?gt(d.loraName,e):ct(d.loraName,e),d={...d,lock:!t},v()}function Ge(e){let{locked:t,historyIndex:o,preset:r}=e,{selectedLoraBlockType:n,selectedModelType:a,weights:s,lbwe:l,xyzMode:i}=e.weightState,g={...d.weightState,weights:{...d.weightState.weights,...s},selectedLoraBlockType:n,selectedModelType:a,lbwe:l,xyzMode:i},u={...d,historyIndex:o,preset:r,weightState:g,lock:t};opts.weight_helper_using_execCommand||X(_(u.loraName,u.weightState).loraDefine),d=u,v()}function zt(e){d={...d,historyIndex:e},v()}function $e(e){d.weightState.xyzMode=!1;let t={...d.weightState.weights,[e.block]:{...d.weightState.weights[e.block],value:e.value,sliderMin:Math.min(e.value,d.weightState.weights[e.block].sliderMin),sliderMax:Math.max(e.value,d.weightState.weights[e.block].sliderMax),checkState:e.checkState}},o={...d.weightState,weights:t,xyzMode:!1},r=_(d.loraName,o),n=U(d.loraName,r.loraParams),a={...d,weightState:o,preset:G(d.weightState.selectedModelType,d.weightState.selectedLoraBlockType,d.lbwPresets,t),lock:n};opts.weight_helper_using_execCommand||X(r.loraDefine),d=a,v()}function Xt(){d={...d,uiState:{...d.uiState,isMoreButtonVisible:!1}},v()}function Ft(){lt(d.loraName),d.weightState.xyzMode||ee(d.loraName,{loraParams:_(d.loraName,d.weightState).loraParams,...d.weightState});let e=O(d.loraName).length-1;d={...d,historyIndex:e<0?0:e},v()}function Yt(e){d={...d,previewState:e},v()}function ze(e){d={...d,previewState:{...d.previewState,isDescriptionVisible:e}},v()}function jt(){d={...d,previewState:{...d.previewState,isTagInsertButtonVisible:!1}},v()}function _e(){return{loraName:"",metadataState:void 0,srcLoraParams:"",weightState:{selectedLoraBlockType:S.lora,selectedModelType:y.SD,weights:{},lbwe:"",xyzMode:!1},blockGroups:[],usingBlocks:void 0,preset:"",lbwPresets:{},uiState:{isVisible:!1,scale:1,isMoreButtonVisible:!0,isWaiting:!1},lock:!1,historyIndex:0,previewState:{modelId:"",triggerWords:[],negativeTriggerWords:[],modelName:"",thumbUrl:"",hasMetadata:!1,description:"",isDescriptionVisible:!1,isTagInsertButtonVisible:!1}}}function Zt(e,t,o){let r=y.Unknown,n=S.Unknown,a=O(t);if(a&&a.length>0){let p=a[a.length-1];r=p.selectedModelType??y.Unknown,n=p.selectedLoraBlockType??S.Unknown}let s,l,i=ft(t);i&&(s=i.metadataState,r=i.selectedModelType??y.Unknown,n=i.selectedLoraBlockType??S.Unknown,l=i.usingBlocks);let g=ko(e,o,r,n),u=$(g.selectedModelType,g.selectedLoraBlockType),c=_(t,g).loraParams,h=!1;for(let p of[m.UNET,m.START,m.STOP]){let w=g.weights[p],b=T(p).default,f=+w.value;if(!(w.checkState||w.checkState===void 0&&f!=b)){h=!0;break}}return{loraName:t,metadataState:s,srcLoraParams:c,weightState:g,blockGroups:N(g.selectedModelType,g.selectedLoraBlockType),usingBlocks:l,uiState:{isVisible:!0,scale:opts.weight_helper_context_menu_scale,isMoreButtonVisible:h,isWaiting:!s},previewState:xo(t),preset:G(g.selectedModelType,g.selectedLoraBlockType,u,g.weights),lbwPresets:u,lock:U(t,c),historyIndex:a.length-1}}function ko(e,t,o,r){let n=Be(t,o,r),{weights:a,lbwe:s,xyzMode:l}=n;return r===S.Unknown&&(r=e==="lora"?S.lora:S.lycoris),{selectedLoraBlockType:r,selectedModelType:o,weights:a,lbwe:s,xyzMode:l}}function Be(e,t,o){let r=e.split(":"),n={};for(let b=0;b<r.length;b++){let f,M;if(r[b].indexOf("=")>=0){let C=r[b].split("=");f=C[0].toLowerCase(),M=C[1]}else f=[P.te,P.unet][b],M=r[b];n[f]=M}let a=[];for(let b of Object.values(K))for(let f of Object.values(J))a.push({modelType:b,loraBlockType:f,presets:$(b,f),masks:V(b,f)});let s=T(m.TENC).default,l,i=T(m.START).default,g=T(m.STOP).default,u=[],c="",h=!1;Object.entries(n).forEach(([b,f])=>{switch(b){case P.lbw:if(f==="XYZ"){h=!0;break}let M=f.split(",");for(let W of a){if(M.length===1)if(f in W.presets)M=W.presets[f].split(",");else continue;if(M.length===W.masks.filter(q=>q==1).length){t=W.modelType,o=W.loraBlockType;let q=0;for(let Ue of W.masks)Ue?(u.push(+M[q]),q++):u.push(0);break}}break;case P.step:let C=f.split("-");i=Math.round(+C[0]),g=Math.round(+C[1]);break;case P.lbwe:c=f;break;case P.te:s=+f;break;case P.unet:l=+f;break;case P.start:i=Math.round(+f);break;case P.stop:g=Math.round(+f);break}});let p=!0;l===void 0&&(l=T(m.UNET).default,p=!1);let w={};if(t!==y.Unknown){let b=we(t);if(u.length===0)for(let f=0;f<b.length;f++)u.push(T(m.LBW).default);u.forEach((f,M)=>{w[b[M]]={initValue:f,value:f,sliderMin:Math.min(f,T(m.LBW).min),sliderMax:Math.max(f,T(m.LBW).max)}})}return{selectedLoraBlockType:o,selectedModelType:t,weights:{[m.TENC]:{initValue:s,value:s,sliderMin:Math.min(s,T(m.TENC).min),sliderMax:Math.max(s,T(m.TENC).max)},[m.UNET]:{initValue:l,value:l,sliderMin:Math.min(l,T(m.UNET).min),sliderMax:Math.max(l,T(m.UNET).max),initCheckState:p,checkState:p},[m.START]:{initValue:i,value:i,sliderMin:Math.min(i,T(m.START).min),sliderMax:Math.max(i,T(m.START).max)},[m.STOP]:{initValue:g,value:g,sliderMin:Math.min(g,T(m.STOP).min),sliderMax:Math.max(g,T(m.STOP).max)},...w},lbwe:c,xyzMode:h}}function xo(e){let t=St(e);return t||{modelId:"",triggerWords:[""],negativeTriggerWords:[""],modelName:"",thumbUrl:be,hasMetadata:!1,description:"",isDescriptionVisible:!1,isTagInsertButtonVisible:!1}}var Ae=null,Ee=null;function Pe(){return Ae&&Ae.abort(),Ae=new AbortController,Ae}function qt(){return Ee&&Ee.abort(),Ee=new AbortController,Ee}async function Ie(e,t,o){let r=await fetch(`/whapi/v1/get_metadata?key=${encodeURIComponent(e)}&force=${t}`,{method:"POST",signal:o});if(!r.ok)throw new Error(`Failed to set up API endpoints. Please reload the page.: ${r.status}`);return await r.json()}async function Kt(e,t){let o=await fetch(`/whapi/v1/get_preview_info?key=${encodeURIComponent(e)}`,{method:"POST",signal:t});if(!o.ok)throw new Error(`Failed to set up API endpoints. Please reload the page.: ${o.status}`);return{...await o.json(),isDescriptionVisible:!1,isTagInsertButtonVisible:!0}}function F(e,t){let o={...e},r=[];return t.forEach(n=>{n.forEach(a=>{xe(a).forEach(l=>{r.includes(l)||r.push(l)})})}),r.forEach(n=>{o[n]||(o[n]={initValue:T(m.LBW).default,value:T(m.LBW).default,sliderMin:T(m.LBW).min,sliderMax:T(m.LBW).max})}),o}var Ke=globalThis,We=Ke.trustedTypes,Jt=We?We.createPolicy("lit-html",{createHTML:e=>e}):void 0,no="$lit$",R=`lit$${Math.random().toFixed(9).slice(2)}$`,so="?"+R,vo=`<${so}>`,Z=document,de=()=>Z.createComment(""),pe=e=>e===null||typeof e!="object"&&typeof e!="function",Je=Array.isArray,Lo=e=>Je(e)||typeof e?.[Symbol.iterator]=="function",Xe=`[ 	
-\f\r]`,ge=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,Qt=/-->/g,eo=/>/g,Y=RegExp(`>|${Xe}(?:([^\\s"'>=/]+)(${Xe}*=${Xe}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`,"g"),to=/'/g,oo=/"/g,ao=/^(?:script|style|textarea|title)$/i,Qe=e=>(t,...o)=>({_$litType$:e,strings:t,values:o}),k=Qe(1),rr=Qe(2),nr=Qe(3),he=Symbol.for("lit-noChange"),x=Symbol.for("lit-nothing"),ro=new WeakMap,j=Z.createTreeWalker(Z,129);function io(e,t){if(!Je(e)||!e.hasOwnProperty("raw"))throw Error("invalid template strings array");return Jt!==void 0?Jt.createHTML(t):t}var Co=(e,t)=>{let o=e.length-1,r=[],n,a=t===2?"<svg>":t===3?"<math>":"",s=ge;for(let l=0;l<o;l++){let i=e[l],g,u,c=-1,h=0;for(;h<i.length&&(s.lastIndex=h,u=s.exec(i),u!==null);)h=s.lastIndex,s===ge?u[1]==="!--"?s=Qt:u[1]!==void 0?s=eo:u[2]!==void 0?(ao.test(u[2])&&(n=RegExp("</"+u[2],"g")),s=Y):u[3]!==void 0&&(s=Y):s===Y?u[0]===">"?(s=n??ge,c=-1):u[1]===void 0?c=-2:(c=s.lastIndex-u[2].length,g=u[1],s=u[3]===void 0?Y:u[3]==='"'?oo:to):s===oo||s===to?s=Y:s===Qt||s===eo?s=ge:(s=Y,n=void 0);let p=s===Y&&e[l+1].startsWith("/>")?" ":"";a+=s===ge?i+vo:c>=0?(r.push(g),i.slice(0,c)+no+i.slice(c)+R+p):i+R+(c===-2?l:p)}return[io(e,a+(e[o]||"<?>")+(t===2?"</svg>":t===3?"</math>":"")),r]},ue=class e{constructor({strings:t,_$litType$:o},r){let n;this.parts=[];let a=0,s=0,l=t.length-1,i=this.parts,[g,u]=Co(t,o);if(this.el=e.createElement(g,r),j.currentNode=this.el.content,o===2||o===3){let c=this.el.content.firstChild;c.replaceWith(...c.childNodes)}for(;(n=j.nextNode())!==null&&i.length<l;){if(n.nodeType===1){if(n.hasAttributes())for(let c of n.getAttributeNames())if(c.endsWith(no)){let h=u[s++],p=n.getAttribute(c).split(R),w=/([.?@])?(.*)/.exec(h);i.push({type:1,index:a,name:w[2],strings:p,ctor:w[1]==="."?Ye:w[1]==="?"?je:w[1]==="@"?Ze:re}),n.removeAttribute(c)}else c.startsWith(R)&&(i.push({type:6,index:a}),n.removeAttribute(c));if(ao.test(n.tagName)){let c=n.textContent.split(R),h=c.length-1;if(h>0){n.textContent=We?We.emptyScript:"";for(let p=0;p<h;p++)n.append(c[p],de()),j.nextNode(),i.push({type:2,index:++a});n.append(c[h],de())}}}else if(n.nodeType===8)if(n.data===so)i.push({type:2,index:a});else{let c=-1;for(;(c=n.data.indexOf(R,c+1))!==-1;)i.push({type:7,index:a}),c+=R.length-1}a++}}static createElement(t,o){let r=Z.createElement("template");return r.innerHTML=t,r}};function oe(e,t,o=e,r){if(t===he)return t;let n=r!==void 0?o._$Co?.[r]:o._$Cl,a=pe(t)?void 0:t._$litDirective$;return n?.constructor!==a&&(n?._$AO?.(!1),a===void 0?n=void 0:(n=new a(e),n._$AT(e,o,r)),r!==void 0?(o._$Co??=[])[r]=n:o._$Cl=n),n!==void 0&&(t=oe(e,n._$AS(e,t.values),n,r)),t}var Fe=class{constructor(t,o){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=o}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){let{el:{content:o},parts:r}=this._$AD,n=(t?.creationScope??Z).importNode(o,!0);j.currentNode=n;let a=j.nextNode(),s=0,l=0,i=r[0];for(;i!==void 0;){if(s===i.index){let g;i.type===2?g=new fe(a,a.nextSibling,this,t):i.type===1?g=new i.ctor(a,i.name,i.strings,this,t):i.type===6&&(g=new qe(a,this,t)),this._$AV.push(g),i=r[++l]}s!==i?.index&&(a=j.nextNode(),s++)}return j.currentNode=Z,n}p(t){let o=0;for(let r of this._$AV)r!==void 0&&(r.strings!==void 0?(r._$AI(t,r,o),o+=r.strings.length-2):r._$AI(t[o])),o++}},fe=class e{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,o,r,n){this.type=2,this._$AH=x,this._$AN=void 0,this._$AA=t,this._$AB=o,this._$AM=r,this.options=n,this._$Cv=n?.isConnected??!0}get parentNode(){let t=this._$AA.parentNode,o=this._$AM;return o!==void 0&&t?.nodeType===11&&(t=o.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,o=this){t=oe(this,t,o),pe(t)?t===x||t==null||t===""?(this._$AH!==x&&this._$AR(),this._$AH=x):t!==this._$AH&&t!==he&&this._(t):t._$litType$!==void 0?this.$(t):t.nodeType!==void 0?this.T(t):Lo(t)?this.k(t):this._(t)}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t))}_(t){this._$AH!==x&&pe(this._$AH)?this._$AA.nextSibling.data=t:this.T(Z.createTextNode(t)),this._$AH=t}$(t){let{values:o,_$litType$:r}=t,n=typeof r=="number"?this._$AC(t):(r.el===void 0&&(r.el=ue.createElement(io(r.h,r.h[0]),this.options)),r);if(this._$AH?._$AD===n)this._$AH.p(o);else{let a=new Fe(n,this),s=a.u(this.options);a.p(o),this.T(s),this._$AH=a}}_$AC(t){let o=ro.get(t.strings);return o===void 0&&ro.set(t.strings,o=new ue(t)),o}k(t){Je(this._$AH)||(this._$AH=[],this._$AR());let o=this._$AH,r,n=0;for(let a of t)n===o.length?o.push(r=new e(this.O(de()),this.O(de()),this,this.options)):r=o[n],r._$AI(a),n++;n<o.length&&(this._$AR(r&&r._$AB.nextSibling,n),o.length=n)}_$AR(t=this._$AA.nextSibling,o){for(this._$AP?.(!1,!0,o);t!==this._$AB;){let r=t.nextSibling;t.remove(),t=r}}setConnected(t){this._$AM===void 0&&(this._$Cv=t,this._$AP?.(t))}},re=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,o,r,n,a){this.type=1,this._$AH=x,this._$AN=void 0,this.element=t,this.name=o,this._$AM=n,this.options=a,r.length>2||r[0]!==""||r[1]!==""?(this._$AH=Array(r.length-1).fill(new String),this.strings=r):this._$AH=x}_$AI(t,o=this,r,n){let a=this.strings,s=!1;if(a===void 0)t=oe(this,t,o,0),s=!pe(t)||t!==this._$AH&&t!==he,s&&(this._$AH=t);else{let l=t,i,g;for(t=a[0],i=0;i<a.length-1;i++)g=oe(this,l[r+i],o,i),g===he&&(g=this._$AH[i]),s||=!pe(g)||g!==this._$AH[i],g===x?t=x:t!==x&&(t+=(g??"")+a[i+1]),this._$AH[i]=g}s&&!n&&this.j(t)}j(t){t===x?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"")}},Ye=class extends re{constructor(){super(...arguments),this.type=3}j(t){this.element[this.name]=t===x?void 0:t}},je=class extends re{constructor(){super(...arguments),this.type=4}j(t){this.element.toggleAttribute(this.name,!!t&&t!==x)}},Ze=class extends re{constructor(t,o,r,n,a){super(t,o,r,n,a),this.type=5}_$AI(t,o=this){if((t=oe(this,t,o,0)??x)===he)return;let r=this._$AH,n=t===x&&r!==x||t.capture!==r.capture||t.once!==r.once||t.passive!==r.passive,a=t!==x&&(r===x||n);n&&this.element.removeEventListener(this.name,this,r),a&&this.element.addEventListener(this.name,this,t),this._$AH=t}handleEvent(t){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t)}},qe=class{constructor(t,o,r){this.element=t,this.type=6,this._$AN=void 0,this._$AM=o,this.options=r}get _$AU(){return this._$AM._$AU}_$AI(t){oe(this,t)}};var $o=Ke.litHtmlPolyfillSupport;$o?.(ue,fe),(Ke.litHtmlVersions??=[]).push("3.3.1");var et=(e,t,o)=>{let r=o?.renderBefore??t,n=r._$litPart$;if(n===void 0){let a=o?.renderBefore??null;r._$litPart$=n=new fe(t.insertBefore(de(),a),a,void 0,o??{})}return n._$AI(e),n};function me(e,t){let o=L(),r=T(e)??T(m.LBW),n=u=>{let c=u.target;$e({block:e,value:o.weightState.weights[e].value,checkState:c.checked})},a=u=>{let h=+u.target.value/100,p=o.weightState.weights[e].checkState;p!==void 0&&(p=!0),$e({block:e,value:h,checkState:p})},s=u=>{let h=+u.target.value,p=o.weightState.weights[e].checkState;p!==void 0&&(p=!0),$e({block:e,value:h,checkState:p})},l=t[e],i=u=>{let c=u.target,h=+c.value/100,w=c.parentElement.querySelector("input.value");w&&(w.value=h.toString())},g=u=>{let c=u.target,p=c.parentElement.querySelector("input.slider");if(!p)return;let w=+c.value;if(isNaN(w))return;let b=+p.min,f=+p.max,M=Math.round(w*100);M<b&&(b=M),M>f&&(f=M),b!==+p.min&&(p.min=String(b)),f!==+p.max&&(p.max=String(f)),p.value=String(M)};return k`
+"use strict";
+(() => {
+  // src/shared/types/lora-types.ts
+  var LoraBlockTypes = {
+    lora: "lora",
+    lycoris: "lycoris",
+    Unknown: "Unknown"
+  };
+  var ModelTypes = {
+    SD: "SD",
+    SDXL: "SDXL",
+    Flux: "Flux",
+    Anima: "Anima",
+    Unknown: "Unknown"
+  };
+  var LoraDefineParams = {
+    te: "te",
+    unet: "unet",
+    start: "start",
+    stop: "stop",
+    step: "step",
+    lbw: "lbw",
+    lbwe: "lbwe"
+  };
+  var WeightControllerTypes = {
+    TENC: "TEnc",
+    UNET: "UNet",
+    START: "Start",
+    STOP: "Stop",
+    LBW: "LBW"
+  };
+
+  // src/shared/constants/common-const.ts
+  var BASE_MODEL_TYPE = {
+    STABLE_DIFFUSION: [
+      "BASE",
+      "IN00",
+      "IN01",
+      "IN02",
+      "IN03",
+      "IN04",
+      "IN05",
+      "IN06",
+      "IN07",
+      "IN08",
+      "IN09",
+      "IN10",
+      "IN11",
+      "M00",
+      "OUT00",
+      "OUT01",
+      "OUT02",
+      "OUT03",
+      "OUT04",
+      "OUT05",
+      "OUT06",
+      "OUT07",
+      "OUT08",
+      "OUT09",
+      "OUT10",
+      "OUT11"
+    ],
+    BLACK_FOREST_LABS: [
+      "CLIP",
+      "T5",
+      "IN",
+      "D00",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D17",
+      "D18",
+      "S00",
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "S19",
+      "S20",
+      "S21",
+      "S22",
+      "S23",
+      "S24",
+      "S25",
+      "S26",
+      "S27",
+      "S28",
+      "S29",
+      "S30",
+      "S31",
+      "S32",
+      "S33",
+      "S34",
+      "S35",
+      "S36",
+      "S37",
+      "OUT"
+    ],
+    ANIMA: [
+      "BASE",
+      "TE",
+      "B00",
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "B26",
+      "B27",
+      "OUT"
+    ]
+  };
+  var LBW_BLOCKS = {
+    [ModelTypes.SD]: BASE_MODEL_TYPE.STABLE_DIFFUSION,
+    [ModelTypes.SDXL]: BASE_MODEL_TYPE.STABLE_DIFFUSION,
+    [ModelTypes.Flux]: BASE_MODEL_TYPE.BLACK_FOREST_LABS,
+    [ModelTypes.Anima]: BASE_MODEL_TYPE.ANIMA,
+    [ModelTypes.Unknown]: []
+  };
+  var lbwMaskDefine = {
+    [ModelTypes.SD]: {
+      [LoraBlockTypes.lora]: [1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [LoraBlockTypes.lycoris]: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [LoraBlockTypes.Unknown]: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    [ModelTypes.SDXL]: {
+      [LoraBlockTypes.lora]: [1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+      [LoraBlockTypes.lycoris]: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+      [LoraBlockTypes.Unknown]: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    [ModelTypes.Flux]: {
+      [LoraBlockTypes.lora]: [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [LoraBlockTypes.lycoris]: [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [LoraBlockTypes.Unknown]: [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    [ModelTypes.Anima]: {
+      [LoraBlockTypes.lora]: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [LoraBlockTypes.lycoris]: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [LoraBlockTypes.Unknown]: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    [ModelTypes.Unknown]: {
+      [LoraBlockTypes.lora]: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      [LoraBlockTypes.lycoris]: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      [LoraBlockTypes.Unknown]: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    }
+  };
+  var XYZ_PRESETS = {
+    [ModelTypes.SD]: {
+      [LoraBlockTypes.lora]: "XYZ(17)",
+      [LoraBlockTypes.lycoris]: "XYZ(26)",
+      [LoraBlockTypes.Unknown]: "XYZ(26)"
+    },
+    [ModelTypes.SDXL]: {
+      [LoraBlockTypes.lora]: "XYZ(12)",
+      [LoraBlockTypes.lycoris]: "XYZ(20)",
+      [LoraBlockTypes.Unknown]: "XYZ(26)"
+    },
+    [ModelTypes.Flux]: {
+      [LoraBlockTypes.lora]: "XYZ(19)",
+      [LoraBlockTypes.lycoris]: "XYZ(19)",
+      [LoraBlockTypes.Unknown]: "XYZ(19)"
+    },
+    [ModelTypes.Anima]: {
+      [LoraBlockTypes.lora]: "XYZ(31)",
+      [LoraBlockTypes.lycoris]: "XYZ(31)",
+      [LoraBlockTypes.Unknown]: "XYZ(31)"
+    },
+    [ModelTypes.Unknown]: {
+      [LoraBlockTypes.lora]: "XYZ(17)",
+      [LoraBlockTypes.lycoris]: "XYZ(26)",
+      [LoraBlockTypes.Unknown]: "XYZ(26)"
+    }
+  };
+  var SELECTABLE_MODEL_TYPES = {
+    "": ModelTypes.Unknown,
+    SD: ModelTypes.SD,
+    SDXL: ModelTypes.SDXL,
+    Flux: ModelTypes.Flux,
+    Anima: ModelTypes.Anima
+  };
+  var SELECTABLE_LORA_BLOCK_TYPES = {
+    "": LoraBlockTypes.Unknown,
+    "LoRA(LierLa)": LoraBlockTypes.lora,
+    "LyCORIS,etc": LoraBlockTypes.lycoris
+  };
+  var CARD_NO_IMAGE_PATH = "./file=html/card-no-preview.png";
+
+  // src/shared/manager/config-manager.ts
+  var WeightControllerConfig = {
+    [WeightControllerTypes.TENC]: {
+      min: 0,
+      max: 0,
+      default: 1,
+      step: 0.5
+    },
+    [WeightControllerTypes.UNET]: {
+      min: 0,
+      max: 0,
+      default: 0,
+      step: 0.5
+    },
+    [WeightControllerTypes.START]: {
+      min: 0,
+      max: 0,
+      default: 0,
+      step: 1
+    },
+    [WeightControllerTypes.STOP]: {
+      min: 0,
+      max: 0,
+      default: 0,
+      step: 1
+    },
+    [WeightControllerTypes.LBW]: {
+      min: 0,
+      max: 0,
+      default: 1,
+      step: 0.5
+    }
+  };
+  var lbwGroupConfig = {
+    [ModelTypes.SD]: {
+      [LoraBlockTypes.lora]: [["BASE", "IN01-IN04", "IN05-IN08", "M00", "OUT03-OUT06", "OUT07-OUT11"]],
+      [LoraBlockTypes.lycoris]: [["BASE", "IN00-IN05", "IN06-IN11", "M00", "OUT00-OUT05", "OUT06-OUT11"]],
+      [LoraBlockTypes.Unknown]: [[]]
+    },
+    [ModelTypes.SDXL]: {
+      [LoraBlockTypes.lora]: [["BASE", "IN04-IN08", "M00", "OUT00-OUT05"]],
+      [LoraBlockTypes.lycoris]: [["BASE", "IN00-IN03", "IN04-IN08", "M00", "OUT00-OUT03", "OUT04-OUT08"]],
+      [LoraBlockTypes.Unknown]: [[]]
+    },
+    [ModelTypes.Flux]: {
+      [LoraBlockTypes.lora]: [["CLIP", "T5", "IN", "OUT"], ["D00-D18"], ["S00-S18"], ["S19-S37"]],
+      [LoraBlockTypes.lycoris]: [["CLIP", "T5", "IN", "OUT"], ["D00-D18"], ["S00-S18"], ["S19-S37"]],
+      [LoraBlockTypes.Unknown]: [[]]
+    },
+    [ModelTypes.Anima]: {
+      [LoraBlockTypes.lora]: [["BASE", "TE", "OUT"], ["B00-B13"], ["B14-B27"]],
+      [LoraBlockTypes.lycoris]: [["BASE", "TE", "OUT"], ["B00-B13"], ["B14-B27"]],
+      [LoraBlockTypes.Unknown]: [[]]
+    },
+    [ModelTypes.Unknown]: {
+      [LoraBlockTypes.lora]: [[]],
+      [LoraBlockTypes.lycoris]: [[]],
+      [LoraBlockTypes.Unknown]: [[]]
+    }
+  };
+  function initialize() {
+    const optBlockPattern = /((BASE|MID|M00|CLIP|T5|(IN|OUT|D|S)[0-9]{2}(-(IN|OUT|D|S)[0-9]{2})?) *(, *|$))+/;
+    for (const modelType of Object.values(SELECTABLE_MODEL_TYPES)) {
+      if (modelType === ModelTypes.Unknown || modelType === ModelTypes.Flux || modelType === ModelTypes.Anima) continue;
+      for (const loraBlockType of Object.values(SELECTABLE_LORA_BLOCK_TYPES)) {
+        if (loraBlockType === LoraBlockTypes.Unknown) continue;
+        try {
+          let optBlockPoints = opts[`weight_helper_LBW_${modelType}_${loraBlockType}_block_points`];
+          optBlockPoints = optBlockPoints.replace("MID", "M00");
+          if (optBlockPattern.exec(optBlockPoints)) {
+            const blockPoints = optBlockPoints.split(",").map((v2) => {
+              return v2.trim().replace(/\d+/g, (match) => match.length === 1 ? `0${match}` : match);
+            });
+            lbwGroupConfig[modelType][loraBlockType] = [blockPoints];
+          }
+        } catch (e2) {
+          console.warn(`${modelType}_${loraBlockType} block definition format is invalid.`, e2);
+        }
+      }
+    }
+    for (const k2 of [WeightControllerTypes.TENC, WeightControllerTypes.UNET, WeightControllerTypes.LBW]) {
+      WeightControllerConfig[k2].min = +opts[`weight_helper_${k2}_min`];
+      WeightControllerConfig[k2].max = +opts[`weight_helper_${k2}_max`];
+      WeightControllerConfig[k2].step = +opts[`weight_helper_${k2}_step`];
+    }
+  }
+  function getWeightControllerConfig(type) {
+    return WeightControllerConfig[type];
+  }
+  function getLbwBlocks(selectedModelType) {
+    if (selectedModelType in LBW_BLOCKS) {
+      return LBW_BLOCKS[selectedModelType];
+    }
+    return LBW_BLOCKS[ModelTypes.Unknown];
+  }
+  function getMaskedLbwBlocks(selectedModelType, selectedLoraBlockType) {
+    const masks = getLbwMasks(selectedModelType, selectedLoraBlockType);
+    return LBW_BLOCKS[selectedModelType || ModelTypes.Unknown].filter((_2, i2) => masks[i2] === 1);
+  }
+  function getLbwMasks(selectedModelType, selectedLoraBlockType) {
+    return lbwMaskDefine[selectedModelType || ModelTypes.Unknown][selectedLoraBlockType || LoraBlockTypes.Unknown];
+  }
+  function getLbwBlockGroups(selectedModelType, selectedLoraBlockType) {
+    return lbwGroupConfig[selectedModelType || ModelTypes.Unknown][selectedLoraBlockType || LoraBlockTypes.Unknown];
+  }
+  function getXyzLabel(selectedModelType, selectedLoraBlockType) {
+    return XYZ_PRESETS[selectedModelType || ModelTypes.Unknown][selectedLoraBlockType || LoraBlockTypes.Unknown];
+  }
+
+  // src/shared/manager/history-manager.ts
+  var _historiesStore = {};
+  var _lockStore = {};
+  function getHistories(loraName) {
+    return _historiesStore[loraName] ?? [];
+  }
+  function addHistory(loraName, history) {
+    history = {
+      loraParams: history.loraParams,
+      selectedLoraBlockType: history.selectedLoraBlockType,
+      selectedModelType: history.selectedModelType
+    };
+    if (loraName in _historiesStore) {
+      _historiesStore[loraName] = _historiesStore[loraName].filter((h2) => h2.loraParams !== history.loraParams);
+      _historiesStore[loraName].push(history);
+    } else {
+      _historiesStore[loraName] = [history];
+    }
+  }
+  function clearHistories(loraName) {
+    if (loraName in _historiesStore) {
+      const lockSet = _lockStore[loraName];
+      _historiesStore[loraName] = _historiesStore[loraName].filter((h2) => lockSet && lockSet.has(h2.loraParams));
+    }
+  }
+  function addLock(loraName, loraParams) {
+    if (loraName in _lockStore) {
+      _lockStore[loraName].add(loraParams);
+    } else {
+      _lockStore[loraName] = /* @__PURE__ */ new Set([loraParams]);
+    }
+  }
+  function removeLock(loraName, loraParams) {
+    if (loraName in _lockStore) {
+      _lockStore[loraName].delete(loraParams);
+    }
+  }
+  function isLocked(loraName, loraParams) {
+    if (loraName in _lockStore) {
+      return _lockStore[loraName].has(loraParams);
+    }
+    return false;
+  }
+  function storeLocalStorage() {
+    localStorage.setItem("wh://histories", JSON.stringify(_historiesStore));
+    const lockObj = {};
+    for (const key in _lockStore) {
+      lockObj[key] = Array.from(_lockStore[key]);
+    }
+    localStorage.setItem("wh://locks", JSON.stringify(lockObj));
+  }
+  function loadLocalStorage() {
+    const histories = localStorage.getItem("wh://histories");
+    if (histories) {
+      _historiesStore = JSON.parse(histories);
+    }
+    const locks = localStorage.getItem("wh://locks");
+    if (locks) {
+      const lockObj = JSON.parse(locks);
+      for (const key in lockObj) {
+        _lockStore[key] = new Set(lockObj[key]);
+      }
+    }
+  }
+
+  // src/shared/utils/common-utils.ts
+  function getPreset(selectedModelType, selectedLoraBlockType, lbwPresets, weights) {
+    const maskedBlockSet = new Set(getMaskedLbwBlocks(selectedModelType, selectedLoraBlockType));
+    const weightValue = Object.entries(weights).filter(([key]) => maskedBlockSet.has(key)).map((entries) => entries[1].value).join(",");
+    const foundPreset = Object.entries(lbwPresets).find(([, value]) => value === weightValue);
+    if (foundPreset) {
+      return foundPreset[0];
+    }
+    return "";
+  }
+  function withoutPromptAssist(func) {
+    let tacActiveInOrg;
+    const tacEnabled = typeof window.TAC_CFG !== "undefined" && window.TAC_CFG;
+    let pilotOrg;
+    const pilotEnabled = typeof window.pilotIsActive !== "undefined" && window.pilotIsActive;
+    try {
+      if (tacEnabled) {
+        tacActiveInOrg = window.TAC_CFG.activeIn.global;
+        window.TAC_CFG.activeIn.global = false;
+      }
+      if (pilotEnabled) {
+        pilotOrg = window.pilotIsActive;
+        window.pilotIsActive = false;
+      }
+      func();
+    } finally {
+      if (tacEnabled) {
+        window.TAC_CFG.activeIn.global = tacActiveInOrg;
+      }
+      if (pilotEnabled) {
+        window.pilotIsActive = pilotOrg;
+      }
+    }
+  }
+
+  // src/shared/manager/cache-manager.ts
+  var _metadataCacheStore = {};
+  var _previewCacheStore = {};
+  function getMetadataCache(loraName) {
+    return _metadataCacheStore[loraName];
+  }
+  function setMetadataCache(loraName, cache) {
+    _metadataCacheStore[loraName] = {
+      metadataState: cache.metadataState,
+      selectedLoraBlockType: cache.weightState.selectedLoraBlockType,
+      selectedModelType: cache.weightState.selectedModelType,
+      usingBlocks: cache.usingBlocks
+    };
+  }
+  function getPreviewCache(loraName) {
+    return _previewCacheStore[loraName];
+  }
+  function setPreviewCache(loraName, cache) {
+    _previewCacheStore[loraName] = cache;
+  }
+
+  // src/shared/state/current-state.ts
+  var _tabId;
+  var _editor;
+  var _selectionStart;
+  var _selectionEnd;
+  var _loraDefineString;
+  var _lbwPresetsMap = {};
+  var _step = 0;
+  function getTabId() {
+    return _tabId;
+  }
+  function setTabId(tabId) {
+    _tabId = tabId;
+  }
+  function getEditor() {
+    return _editor;
+  }
+  function setEditor(e2) {
+    _editor = e2;
+  }
+  function getSelectionStart() {
+    return _selectionStart;
+  }
+  function setSelectionStart(selectionStart) {
+    _selectionStart = selectionStart;
+  }
+  function getSelectionEnd() {
+    return _selectionEnd;
+  }
+  function setSelectionEnd(selectionEnd) {
+    _selectionEnd = selectionEnd;
+  }
+  function getLoraDefineString() {
+    return _loraDefineString;
+  }
+  function setLoraDefineString(loraDefineString) {
+    _loraDefineString = loraDefineString;
+  }
+  function getStep() {
+    return _step || 0;
+  }
+  function loadStep(tabId) {
+    const tab = gradioApp().querySelector(`div:is([id^='tab_${tabId}'][class*='tabitem'])`);
+    const input = tab.querySelector('div:is([id$="_steps"]) input[type=number]');
+    _step = +input.value;
+  }
+  function getLbwPresets(selectedModelType, selectedLoraBlockType) {
+    return _lbwPresetsMap[selectedModelType || ModelTypes.Unknown][selectedLoraBlockType || LoraBlockTypes.Unknown];
+  }
+  function loadLbwPresets(tabId) {
+    const tab = gradioApp().querySelector(`div:is([id^='tab_${tabId}'][class*='tabitem'])`);
+    const textarea = tab.querySelector("#lbw_ratiospreset textarea");
+    const lbwPresetValue = textarea.value ?? "";
+    const lbwPresets = lbwPresetValue.split("\n").filter((e2) => e2.trim() !== "");
+    const lbwPresetsMap = {};
+    for (const modelType of Object.values(ModelTypes)) {
+      lbwPresetsMap[modelType] = {};
+      for (const loraBlockType of Object.values(LoraBlockTypes)) {
+        const lbwPreset = {};
+        const lbwPresetValueKey = {};
+        lbwPresetsMap[modelType][loraBlockType] = lbwPreset;
+        const blockLength = getLbwMasks(modelType, loraBlockType).filter((b2) => b2 == 1).length;
+        for (const line of lbwPresets) {
+          const kv = line.split(":");
+          if (kv.length == 2 && kv[1].split(",").length == blockLength) {
+            lbwPreset[kv[0]] = kv[1];
+            lbwPresetValueKey[kv[1]] = kv[0];
+          }
+        }
+      }
+    }
+    _lbwPresetsMap = lbwPresetsMap;
+  }
+
+  // src/shared/utils/helper-utils.ts
+  var lower = (str) => str.toLowerCase();
+  var getDisplayStyle = (visible) => visible ? "" : "display: none";
+  var getVisibilityStyle = (visible) => visible ? "" : "visibility: hidden";
+  var disabled = (state, blockLabel = void 0) => {
+    if (state.uiState.isWaiting) {
+      return true;
+    }
+    switch (blockLabel) {
+      case WeightControllerTypes.TENC:
+      case WeightControllerTypes.UNET:
+      case WeightControllerTypes.START:
+      case WeightControllerTypes.STOP:
+      case void 0:
+        return false;
+    }
+    return state.usingBlocks !== void 0 && !state.usingBlocks.has(blockLabel);
+  };
+  function expandRange(patterns) {
+    const result = [];
+    patterns.split(",").map((b2) => b2.trim()).forEach((pattern) => {
+      const match = pattern.match(/^([A-Z]+)(\d+)-\1(\d+)$/);
+      if (!match) {
+        result.push(pattern);
+        return;
+      }
+      const [, prefix, start, end] = match;
+      const startNum = parseInt(start);
+      const endNum = parseInt(end);
+      let i2 = startNum;
+      while (true) {
+        result.push(`${prefix}${i2.toString().padStart(2, "0")}`);
+        if (i2 == endNum) {
+          break;
+        }
+        i2 += startNum < endNum ? 1 : -1;
+      }
+    });
+    return result;
+  }
+
+  // src/shared/utils/editor-utils.ts
+  var REGEX = /<(lora|lyco):([^:]+):([^>]+)>/;
+  function getLoraDefineFromEditor(e2) {
+    const textarea = e2.target;
+    if (!opts.weight_helper_enabled) {
+      return void 0;
+    }
+    let selectedText = window.getSelection()?.toString();
+    if (selectedText) {
+      return void 0;
+    }
+    const prompt = textarea.value;
+    let tmpSelectionStart = textarea.selectionStart;
+    const lCar = prompt.lastIndexOf("<", tmpSelectionStart - 1);
+    const rCar = prompt.indexOf(">", tmpSelectionStart);
+    if (lCar < 0 || rCar < 0) {
+      return void 0;
+    }
+    selectedText = prompt.substring(lCar, rCar + 1);
+    if ((selectedText.match(/</g) || []).length != 1 || (selectedText.match(/>/g) || []).length != 1) {
+      return void 0;
+    }
+    tmpSelectionStart = lCar;
+    const match = REGEX.exec(selectedText);
+    if (match) {
+      e2.preventDefault();
+      const namespace = match[1].toLowerCase();
+      const loraName = match[2];
+      const loraParams = match[3];
+      const tabId = textarea.closest("[id^='tab_'][class*='tabitem']").id.split("_")[1];
+      const selectionStart = tmpSelectionStart + match.index;
+      const selectionEnd = selectionStart + match.input.trim().length;
+      return {
+        tabId,
+        textarea,
+        selectionStart,
+        selectionEnd,
+        namespace,
+        loraName,
+        loraParams,
+        top: e2.pageY + 15,
+        left: e2.pageX
+      };
+    }
+    return void 0;
+  }
+  function updateEditor(updatedText) {
+    const textarea = getEditor();
+    const start = getSelectionStart();
+    const end = getSelectionEnd();
+    textarea.value = textarea.value.substring(0, start) + updatedText + textarea.value.substring(end);
+    setSelectionEnd(start + updatedText.length);
+  }
+  function updateEditorWithExecCommand(updatedText) {
+    withoutPromptAssist(() => {
+      const textarea = getEditor();
+      const start = getSelectionStart();
+      const end = getSelectionEnd();
+      textarea.focus();
+      textarea.setSelectionRange(start, end);
+      document.execCommand("insertText", false, updatedText);
+    });
+  }
+  function getOutputStrings(loraName, weightState) {
+    let updatedText = String(weightState.weights[WeightControllerTypes.TENC].value);
+    let refIdx = 0;
+    let idx = 0;
+    for (const keyType of [WeightControllerTypes.UNET]) {
+      const weight = weightState.weights[keyType];
+      const defVal = getWeightControllerConfig(keyType).default;
+      const val = +weight.value;
+      if (weight.checkState || weight.checkState === void 0 && val != defVal) {
+        if (idx === refIdx) {
+          updatedText += `:${val}`;
+        } else {
+          updatedText += `:${lower(keyType)}=${val}`;
+        }
+        refIdx++;
+      }
+      idx++;
+    }
+    const startDefVal = getWeightControllerConfig(WeightControllerTypes.START).default;
+    const startVal = weightState.weights[WeightControllerTypes.START].value;
+    const stopDefVal = getWeightControllerConfig(WeightControllerTypes.STOP).default;
+    let stopVal = weightState.weights[WeightControllerTypes.STOP].value;
+    if (stopVal < 0) {
+      stopVal = getWeightControllerConfig(WeightControllerTypes.STOP).default;
+    }
+    if (startVal != startDefVal && stopVal != stopDefVal) {
+      updatedText += `:step=${startVal}-${stopVal}`;
+    } else if (startVal != startDefVal) {
+      updatedText += `:start=${startVal}`;
+    } else if (stopVal != stopDefVal) {
+      updatedText += `:stop=${stopVal}`;
+    }
+    const { selectedModelType, selectedLoraBlockType } = weightState;
+    const xyzValue = weightState.xyzMode;
+    let updatedTextWithPreset = updatedText;
+    if (xyzValue) {
+      updatedText += `:lbw=XYZ`;
+      updatedTextWithPreset += `:lbw=XYZ`;
+    } else if (selectedModelType !== ModelTypes.Unknown) {
+      const lbwWeights = getLbwMasks(selectedModelType, selectedLoraBlockType).map((mask, i2) => {
+        if (mask === 1) {
+          return weightState.weights[getLbwBlocks(selectedModelType)[i2]];
+        }
+        return void 0;
+      }).filter((block) => block !== void 0);
+      const lbwDefault = getWeightControllerConfig(WeightControllerTypes.LBW).default;
+      if (!lbwWeights.every((weight) => weight.value === lbwDefault)) {
+        const lbwValues = lbwWeights.map((weight) => weight.value).join(",");
+        updatedText += `:lbw=${lbwValues}`;
+        const lbwPresets = getLbwPresets(selectedModelType, selectedLoraBlockType);
+        const preset = Object.entries(lbwPresets).find(([, value]) => lbwValues === value);
+        if (preset) {
+          updatedTextWithPreset += `:lbw=${preset[0]}`;
+        } else {
+          updatedTextWithPreset += `:lbw=${lbwValues}`;
+        }
+      }
+    }
+    if (weightState.lbwe) {
+      updatedText += `:lbwe=${weightState.lbwe}`;
+      updatedTextWithPreset += `:lbwe=${weightState.lbwe}`;
+    }
+    return {
+      loraParams: updatedText,
+      loraDefine: `<lora:${loraName}:${updatedTextWithPreset}>`
+    };
+  }
+  function syncEditorWithState(state, cancel = false) {
+    const outputStrings = getOutputStrings(state.loraName, state.weightState);
+    if (!opts.weight_helper_using_execCommand) {
+      if (cancel) {
+        updateEditor(getLoraDefineString());
+      }
+    } else {
+      if (state.srcLoraParams !== outputStrings.loraParams) {
+        updateEditorWithExecCommand(outputStrings.loraDefine);
+      }
+    }
+    setMetadataCache(state.loraName, state);
+    if (!state.weightState.xyzMode) {
+      addHistory(state.loraName, { loraParams: outputStrings.loraParams, ...state.weightState });
+    }
+    storeLocalStorage();
+  }
+
+  // src/shared/state/global-weight-helper-state.ts
+  var globalState;
+  var stateChangeCallbacks = [];
+  var positionChangeCallbacks = [];
+  function notifyStateChange() {
+    stateChangeCallbacks.forEach((callback) => callback(globalState));
+  }
+  function notifyPositionChange(pos) {
+    positionChangeCallbacks.forEach((callback) => callback(pos));
+  }
+  function subscribeToStateChanges(callback) {
+    stateChangeCallbacks.push(callback);
+    return () => {
+      const index = stateChangeCallbacks.indexOf(callback);
+      if (index > -1) {
+        stateChangeCallbacks.splice(index, 1);
+      }
+    };
+  }
+  function subscribeToPositionChanges(callback) {
+    positionChangeCallbacks.push(callback);
+    return () => {
+      const index = positionChangeCallbacks.indexOf(callback);
+      if (index > -1) {
+        positionChangeCallbacks.splice(index, 1);
+      }
+    };
+  }
+  function getGlobalState() {
+    return globalState;
+  }
+  function initializeGlobalState(initialState) {
+    globalState = initialState;
+    notifyStateChange();
+  }
+  function openContext(payload) {
+    globalState = payload;
+    notifyStateChange();
+  }
+  function closeContext(payload) {
+    globalState = payload;
+    notifyStateChange();
+  }
+  function setPosition(top, left) {
+    notifyPositionChange({ top, left });
+  }
+  function loadMetadata(payload) {
+    const newState = {
+      ...globalState,
+      metadataState: {
+        ...globalState.metadataState,
+        algorithm: payload.algorithm || "Unknown",
+        baseModel: payload.baseModel || "Unknown",
+        modelType: payload.modelType || "Unknown"
+      },
+      weightState: {
+        ...globalState.weightState,
+        selectedModelType: payload.selectedModelType,
+        weights: payload.weights
+      },
+      blockGroups: payload.blockGroups,
+      lbwPresets: payload.lbwPresets,
+      uiState: {
+        ...globalState.uiState,
+        isWaiting: false
+      }
+    };
+    if (payload.usingBlocks === null) {
+      newState.usingBlocks = void 0;
+    } else if (payload.usingBlocks) {
+      newState.usingBlocks = new Set(payload.usingBlocks);
+    }
+    globalState = newState;
+    notifyStateChange();
+  }
+  function setWaiting(isWaiting) {
+    globalState = {
+      ...globalState,
+      uiState: {
+        ...globalState.uiState,
+        isWaiting
+      }
+    };
+    notifyStateChange();
+  }
+  function setModelInfo(payload) {
+    const newState = {
+      ...globalState,
+      weightState: {
+        ...globalState.weightState,
+        selectedLoraBlockType: payload.selectedLoraBlockType,
+        selectedModelType: payload.selectedModelType,
+        weights: payload.weights
+      },
+      blockGroups: payload.blockGroups,
+      lbwPresets: payload.lbwPresets
+    };
+    if (!opts.weight_helper_using_execCommand) {
+      updateEditor(getOutputStrings(newState.loraName, newState.weightState).loraDefine);
+    }
+    globalState = newState;
+    notifyStateChange();
+  }
+  function toggleXyzMode() {
+    const newState = {
+      ...globalState,
+      weightState: {
+        ...globalState.weightState,
+        xyzMode: !globalState.weightState.xyzMode
+      }
+    };
+    if (!opts.weight_helper_using_execCommand) {
+      updateEditor(getOutputStrings(newState.loraName, newState.weightState).loraDefine);
+    }
+    globalState = newState;
+    notifyStateChange();
+  }
+  function setPreset(payload) {
+    const weightState = {
+      ...globalState.weightState,
+      weights: {
+        ...globalState.weightState.weights,
+        ...payload.weights
+      }
+    };
+    const outputStrings = getOutputStrings(globalState.loraName, weightState);
+    const locked = isLocked(globalState.loraName, outputStrings.loraParams);
+    const newState = {
+      ...globalState,
+      weightState,
+      preset: payload.preset,
+      lock: locked
+    };
+    if (!opts.weight_helper_using_execCommand) {
+      updateEditor(outputStrings.loraDefine);
+    }
+    globalState = newState;
+    notifyStateChange();
+  }
+  function toggleLockStatus() {
+    const outputLoraParams = getOutputStrings(globalState.loraName, globalState.weightState).loraParams;
+    const locked = isLocked(globalState.loraName, outputLoraParams);
+    if (locked) {
+      removeLock(globalState.loraName, outputLoraParams);
+    } else {
+      addLock(globalState.loraName, outputLoraParams);
+    }
+    globalState = {
+      ...globalState,
+      lock: !locked
+    };
+    notifyStateChange();
+  }
+  function setHistory(payload) {
+    const { locked, historyIndex, preset } = payload;
+    const { selectedLoraBlockType, selectedModelType, weights, lbwe, xyzMode } = payload.weightState;
+    const weightState = {
+      ...globalState.weightState,
+      weights: {
+        ...globalState.weightState.weights,
+        ...weights
+      },
+      selectedLoraBlockType,
+      selectedModelType,
+      lbwe,
+      xyzMode
+    };
+    const newState = {
+      ...globalState,
+      historyIndex,
+      preset,
+      weightState,
+      lock: locked
+    };
+    if (!opts.weight_helper_using_execCommand) {
+      updateEditor(getOutputStrings(newState.loraName, newState.weightState).loraDefine);
+    }
+    globalState = newState;
+    notifyStateChange();
+  }
+  function setHistoryIndex(historyIndex) {
+    globalState = {
+      ...globalState,
+      historyIndex
+    };
+    notifyStateChange();
+  }
+  function setWeight(payload) {
+    globalState.weightState.xyzMode = false;
+    const weights = {
+      ...globalState.weightState.weights,
+      [payload.block]: {
+        ...globalState.weightState.weights[payload.block],
+        value: payload.value,
+        sliderMin: Math.min(payload.value, globalState.weightState.weights[payload.block].sliderMin),
+        sliderMax: Math.max(payload.value, globalState.weightState.weights[payload.block].sliderMax),
+        checkState: payload.checkState
+      }
+    };
+    const weightState = {
+      ...globalState.weightState,
+      weights,
+      xyzMode: false
+    };
+    const outputStrings = getOutputStrings(globalState.loraName, weightState);
+    const locked = isLocked(globalState.loraName, outputStrings.loraParams);
+    const newState = {
+      ...globalState,
+      weightState,
+      preset: getPreset(globalState.weightState.selectedModelType, globalState.weightState.selectedLoraBlockType, globalState.lbwPresets, weights),
+      lock: locked
+    };
+    if (!opts.weight_helper_using_execCommand) {
+      updateEditor(outputStrings.loraDefine);
+    }
+    globalState = newState;
+    notifyStateChange();
+  }
+  function hideMoreButton() {
+    globalState = {
+      ...globalState,
+      uiState: {
+        ...globalState.uiState,
+        isMoreButtonVisible: false
+      }
+    };
+    notifyStateChange();
+  }
+  function clearHistory() {
+    clearHistories(globalState.loraName);
+    if (!globalState.weightState.xyzMode) {
+      addHistory(globalState.loraName, {
+        loraParams: getOutputStrings(globalState.loraName, globalState.weightState).loraParams,
+        ...globalState.weightState
+      });
+    }
+    const historyIndex = getHistories(globalState.loraName).length - 1;
+    globalState = {
+      ...globalState,
+      historyIndex: historyIndex < 0 ? 0 : historyIndex
+    };
+    notifyStateChange();
+  }
+  function loadPreviewData(payload) {
+    globalState = {
+      ...globalState,
+      previewState: payload
+    };
+    notifyStateChange();
+  }
+  function setPreviewDescriptionVisible(isVisible) {
+    globalState = {
+      ...globalState,
+      previewState: {
+        ...globalState.previewState,
+        isDescriptionVisible: isVisible
+      }
+    };
+    notifyStateChange();
+  }
+  function hideTagInsertButton() {
+    globalState = {
+      ...globalState,
+      previewState: {
+        ...globalState.previewState,
+        isTagInsertButtonVisible: false
+      }
+    };
+    notifyStateChange();
+  }
+
+  // src/shared/utils/state-utils.ts
+  function createWeightHelperInitState() {
+    const weightHelperProps = {
+      loraName: "",
+      metadataState: void 0,
+      srcLoraParams: "",
+      weightState: {
+        selectedLoraBlockType: LoraBlockTypes.lora,
+        selectedModelType: ModelTypes.SD,
+        weights: {},
+        lbwe: "",
+        xyzMode: false
+      },
+      blockGroups: [],
+      usingBlocks: void 0,
+      preset: "",
+      lbwPresets: {},
+      uiState: {
+        isVisible: false,
+        scale: 1,
+        isMoreButtonVisible: true,
+        isWaiting: false
+      },
+      lock: false,
+      historyIndex: 0,
+      previewState: {
+        modelId: "",
+        triggerWords: [],
+        negativeTriggerWords: [],
+        modelName: "",
+        thumbUrl: "",
+        hasMetadata: false,
+        description: "",
+        isDescriptionVisible: false,
+        isTagInsertButtonVisible: false
+      }
+    };
+    return weightHelperProps;
+  }
+  function createWeightHelperState(namespace, loraName, loraParams) {
+    let selectedModelType = ModelTypes.Unknown;
+    let selectedLoraBlockType = LoraBlockTypes.Unknown;
+    const histories = getHistories(loraName);
+    if (histories && histories.length > 0) {
+      const latest = histories[histories.length - 1];
+      selectedModelType = latest.selectedModelType ?? ModelTypes.Unknown;
+      selectedLoraBlockType = latest.selectedLoraBlockType ?? LoraBlockTypes.Unknown;
+    }
+    let metadataState;
+    let usingBlocks;
+    const metadataCache = getMetadataCache(loraName);
+    if (metadataCache) {
+      metadataState = metadataCache.metadataState;
+      selectedModelType = metadataCache.selectedModelType ?? ModelTypes.Unknown;
+      selectedLoraBlockType = metadataCache.selectedLoraBlockType ?? LoraBlockTypes.Unknown;
+      usingBlocks = metadataCache.usingBlocks;
+    }
+    const weightState = createWeightState(namespace, loraParams, selectedModelType, selectedLoraBlockType);
+    const lbwPresets = getLbwPresets(weightState.selectedModelType, weightState.selectedLoraBlockType);
+    const outputLoraParams = getOutputStrings(loraName, weightState).loraParams;
+    let isMoreButtonVisible = false;
+    for (const keyType of [WeightControllerTypes.UNET, WeightControllerTypes.START, WeightControllerTypes.STOP]) {
+      const weight = weightState.weights[keyType];
+      const defVal = getWeightControllerConfig(keyType).default;
+      const val = +weight.value;
+      if (weight.checkState || weight.checkState === void 0 && val != defVal) {
+      } else {
+        isMoreButtonVisible = true;
+        break;
+      }
+    }
+    return {
+      loraName,
+      metadataState,
+      srcLoraParams: outputLoraParams,
+      weightState,
+      blockGroups: getLbwBlockGroups(weightState.selectedModelType, weightState.selectedLoraBlockType),
+      usingBlocks,
+      uiState: {
+        isVisible: true,
+        scale: opts.weight_helper_context_menu_scale,
+        isMoreButtonVisible,
+        isWaiting: !metadataState
+      },
+      previewState: createPreviewState(loraName),
+      preset: getPreset(weightState.selectedModelType, weightState.selectedLoraBlockType, lbwPresets, weightState.weights),
+      lbwPresets,
+      lock: isLocked(loraName, outputLoraParams),
+      historyIndex: histories.length - 1
+    };
+  }
+  function createWeightState(namespace, loraParams, modelType, loraBlockType) {
+    const loraParamsProps = createLoraParamsState(loraParams, modelType, loraBlockType);
+    const { weights, lbwe, xyzMode } = loraParamsProps;
+    if (loraBlockType === LoraBlockTypes.Unknown) {
+      loraBlockType = namespace === "lora" ? LoraBlockTypes.lora : LoraBlockTypes.lycoris;
+    }
+    return {
+      selectedLoraBlockType: loraBlockType,
+      selectedModelType: modelType,
+      weights,
+      lbwe,
+      xyzMode
+    };
+  }
+  function createLoraParamsState(loraParams, modelType, loraBlockType) {
+    const loraParamss = loraParams.split(":");
+    const loraParamsMap = {};
+    for (let i2 = 0; i2 < loraParamss.length; i2++) {
+      let key;
+      let value;
+      if (loraParamss[i2].indexOf("=") >= 0) {
+        const keyValue = loraParamss[i2].split("=");
+        key = keyValue[0].toLowerCase();
+        value = keyValue[1];
+      } else {
+        key = [LoraDefineParams.te, LoraDefineParams.unet][i2];
+        value = loraParamss[i2];
+      }
+      loraParamsMap[key] = value;
+    }
+    const loraSdCombination = [];
+    for (const modelType2 of Object.values(SELECTABLE_MODEL_TYPES)) {
+      for (const loraBlockType2 of Object.values(SELECTABLE_LORA_BLOCK_TYPES)) {
+        loraSdCombination.push({
+          modelType: modelType2,
+          loraBlockType: loraBlockType2,
+          presets: getLbwPresets(modelType2, loraBlockType2),
+          masks: getLbwMasks(modelType2, loraBlockType2)
+        });
+      }
+    }
+    let te = getWeightControllerConfig(WeightControllerTypes.TENC).default;
+    let unet = void 0;
+    let vStart = getWeightControllerConfig(WeightControllerTypes.START).default;
+    let vStop = getWeightControllerConfig(WeightControllerTypes.STOP).default;
+    const lbwVals = [];
+    let lbwe = "";
+    let xyzModeFlag = false;
+    Object.entries(loraParamsMap).forEach(([loraParamKey, value]) => {
+      switch (loraParamKey) {
+        case LoraDefineParams.lbw:
+          if (value === "XYZ") {
+            xyzModeFlag = true;
+            break;
+          }
+          let blocks = value.split(",");
+          for (const loraSd of loraSdCombination) {
+            if (blocks.length === 1) {
+              if (value in loraSd.presets) {
+                blocks = loraSd.presets[value].split(",");
+              } else {
+                continue;
+              }
+            }
+            if (blocks.length === loraSd.masks.filter((b2) => b2 == 1).length) {
+              modelType = loraSd.modelType;
+              loraBlockType = loraSd.loraBlockType;
+              let refIdx = 0;
+              for (const enable of loraSd.masks) {
+                if (enable) {
+                  lbwVals.push(+blocks[refIdx]);
+                  refIdx++;
+                } else {
+                  lbwVals.push(0);
+                }
+              }
+              break;
+            }
+          }
+          break;
+        case LoraDefineParams.step:
+          const startStop = value.split("-");
+          vStart = Math.round(+startStop[0]);
+          vStop = Math.round(+startStop[1]);
+          break;
+        case LoraDefineParams.lbwe:
+          lbwe = value;
+          break;
+        case LoraDefineParams.te:
+          te = +value;
+          break;
+        case LoraDefineParams.unet:
+          unet = +value;
+          break;
+        case LoraDefineParams.start:
+          vStart = Math.round(+value);
+          break;
+        case LoraDefineParams.stop:
+          vStop = Math.round(+value);
+          break;
+      }
+    });
+    let useUnet = true;
+    if (unet === void 0) {
+      unet = getWeightControllerConfig(WeightControllerTypes.UNET).default;
+      useUnet = false;
+    }
+    const lbws = {};
+    if (modelType !== ModelTypes.Unknown) {
+      const blocks = getLbwBlocks(modelType);
+      if (lbwVals.length === 0) {
+        for (let i2 = 0; i2 < blocks.length; i2++) {
+          lbwVals.push(getWeightControllerConfig(WeightControllerTypes.LBW).default);
+        }
+      }
+      lbwVals.forEach((lbw, i2) => {
+        lbws[blocks[i2]] = {
+          initValue: lbw,
+          value: lbw,
+          sliderMin: Math.min(lbw, getWeightControllerConfig(WeightControllerTypes.LBW).min),
+          sliderMax: Math.max(lbw, getWeightControllerConfig(WeightControllerTypes.LBW).max)
+        };
+      });
+    }
+    return {
+      selectedLoraBlockType: loraBlockType,
+      selectedModelType: modelType,
+      weights: {
+        [WeightControllerTypes.TENC]: {
+          initValue: te,
+          value: te,
+          sliderMin: Math.min(te, getWeightControllerConfig(WeightControllerTypes.TENC).min),
+          sliderMax: Math.max(te, getWeightControllerConfig(WeightControllerTypes.TENC).max)
+        },
+        [WeightControllerTypes.UNET]: {
+          initValue: unet,
+          value: unet,
+          sliderMin: Math.min(unet, getWeightControllerConfig(WeightControllerTypes.UNET).min),
+          sliderMax: Math.max(unet, getWeightControllerConfig(WeightControllerTypes.UNET).max),
+          initCheckState: useUnet,
+          checkState: useUnet
+        },
+        [WeightControllerTypes.START]: {
+          initValue: vStart,
+          value: vStart,
+          sliderMin: Math.min(vStart, getWeightControllerConfig(WeightControllerTypes.START).min),
+          sliderMax: Math.max(vStart, getWeightControllerConfig(WeightControllerTypes.START).max)
+        },
+        [WeightControllerTypes.STOP]: {
+          initValue: vStop,
+          value: vStop,
+          sliderMin: Math.min(vStop, getWeightControllerConfig(WeightControllerTypes.STOP).min),
+          sliderMax: Math.max(vStop, getWeightControllerConfig(WeightControllerTypes.STOP).max)
+        },
+        ...lbws
+      },
+      lbwe,
+      xyzMode: xyzModeFlag
+    };
+  }
+  function createPreviewState(loraName) {
+    const previewCache = getPreviewCache(loraName);
+    if (previewCache) {
+      return previewCache;
+    }
+    return {
+      modelId: "",
+      triggerWords: [""],
+      negativeTriggerWords: [""],
+      modelName: "",
+      thumbUrl: CARD_NO_IMAGE_PATH,
+      hasMetadata: false,
+      description: "",
+      isDescriptionVisible: false,
+      isTagInsertButtonVisible: false
+    };
+  }
+
+  // src/shared/manager/api-manager.ts
+  var metadataAbortController = null;
+  var previewAbortController = null;
+  function resetMetadataAbortController() {
+    if (metadataAbortController) {
+      metadataAbortController.abort();
+    }
+    metadataAbortController = new AbortController();
+    return metadataAbortController;
+  }
+  function resetPreviewAbortController() {
+    if (previewAbortController) {
+      previewAbortController.abort();
+    }
+    previewAbortController = new AbortController();
+    return previewAbortController;
+  }
+
+  // src/shared/utils/api-utils.ts
+  async function fetchMetadata(loraName, force, signal) {
+    const res = await fetch(`/whapi/v1/get_metadata?key=${encodeURIComponent(loraName)}&force=${force}`, {
+      method: "POST",
+      signal
+    });
+    if (!res.ok) {
+      throw new Error(`Failed to set up API endpoints. Please reload the page.: ${res.status}`);
+    }
+    return await res.json();
+  }
+  async function fetchPreviewData(loraName, signal) {
+    const res = await fetch(`/whapi/v1/get_preview_info?key=${encodeURIComponent(loraName)}`, {
+      method: "POST",
+      signal
+    });
+    if (!res.ok) {
+      throw new Error(`Failed to set up API endpoints. Please reload the page.: ${res.status}`);
+    }
+    const json = await res.json();
+    return {
+      ...json,
+      isDescriptionVisible: false,
+      isTagInsertButtonVisible: true
+    };
+  }
+
+  // src/shared/utils/weight-utils.ts
+  function mergeWeightsWithGroups(currentWeights, groups) {
+    const updatedWeights = { ...currentWeights };
+    const allBlocks = [];
+    groups.forEach((cols) => {
+      cols.forEach((group) => {
+        const expandedBlocks = expandRange(group);
+        expandedBlocks.forEach((block) => {
+          if (!allBlocks.includes(block)) {
+            allBlocks.push(block);
+          }
+        });
+      });
+    });
+    allBlocks.forEach((block) => {
+      if (!updatedWeights[block]) {
+        updatedWeights[block] = {
+          initValue: getWeightControllerConfig(WeightControllerTypes.LBW).default,
+          value: getWeightControllerConfig(WeightControllerTypes.LBW).default,
+          sliderMin: getWeightControllerConfig(WeightControllerTypes.LBW).min,
+          sliderMax: getWeightControllerConfig(WeightControllerTypes.LBW).max
+        };
+      }
+    });
+    return updatedWeights;
+  }
+
+  // node_modules/lit-html/lit-html.js
+  var t = globalThis;
+  var i = (t2) => t2;
+  var s = t.trustedTypes;
+  var e = s ? s.createPolicy("lit-html", { createHTML: (t2) => t2 }) : void 0;
+  var h = "$lit$";
+  var o = `lit$${Math.random().toFixed(9).slice(2)}$`;
+  var n = "?" + o;
+  var r = `<${n}>`;
+  var l = document;
+  var c = () => l.createComment("");
+  var a = (t2) => null === t2 || "object" != typeof t2 && "function" != typeof t2;
+  var u = Array.isArray;
+  var d = (t2) => u(t2) || "function" == typeof t2?.[Symbol.iterator];
+  var f = "[ 	\n\f\r]";
+  var v = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g;
+  var _ = /-->/g;
+  var m = />/g;
+  var p = RegExp(`>|${f}(?:([^\\s"'>=/]+)(${f}*=${f}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g");
+  var g = /'/g;
+  var $ = /"/g;
+  var y = /^(?:script|style|textarea|title)$/i;
+  var x = (t2) => (i2, ...s2) => ({ _$litType$: t2, strings: i2, values: s2 });
+  var b = x(1);
+  var w = x(2);
+  var T = x(3);
+  var E = Symbol.for("lit-noChange");
+  var A = Symbol.for("lit-nothing");
+  var C = /* @__PURE__ */ new WeakMap();
+  var P = l.createTreeWalker(l, 129);
+  function V(t2, i2) {
+    if (!u(t2) || !t2.hasOwnProperty("raw")) throw Error("invalid template strings array");
+    return void 0 !== e ? e.createHTML(i2) : i2;
+  }
+  var N = (t2, i2) => {
+    const s2 = t2.length - 1, e2 = [];
+    let n2, l2 = 2 === i2 ? "<svg>" : 3 === i2 ? "<math>" : "", c2 = v;
+    for (let i3 = 0; i3 < s2; i3++) {
+      const s3 = t2[i3];
+      let a2, u2, d2 = -1, f2 = 0;
+      for (; f2 < s3.length && (c2.lastIndex = f2, u2 = c2.exec(s3), null !== u2); ) f2 = c2.lastIndex, c2 === v ? "!--" === u2[1] ? c2 = _ : void 0 !== u2[1] ? c2 = m : void 0 !== u2[2] ? (y.test(u2[2]) && (n2 = RegExp("</" + u2[2], "g")), c2 = p) : void 0 !== u2[3] && (c2 = p) : c2 === p ? ">" === u2[0] ? (c2 = n2 ?? v, d2 = -1) : void 0 === u2[1] ? d2 = -2 : (d2 = c2.lastIndex - u2[2].length, a2 = u2[1], c2 = void 0 === u2[3] ? p : '"' === u2[3] ? $ : g) : c2 === $ || c2 === g ? c2 = p : c2 === _ || c2 === m ? c2 = v : (c2 = p, n2 = void 0);
+      const x2 = c2 === p && t2[i3 + 1].startsWith("/>") ? " " : "";
+      l2 += c2 === v ? s3 + r : d2 >= 0 ? (e2.push(a2), s3.slice(0, d2) + h + s3.slice(d2) + o + x2) : s3 + o + (-2 === d2 ? i3 : x2);
+    }
+    return [V(t2, l2 + (t2[s2] || "<?>") + (2 === i2 ? "</svg>" : 3 === i2 ? "</math>" : "")), e2];
+  };
+  var S = class _S {
+    constructor({ strings: t2, _$litType$: i2 }, e2) {
+      let r2;
+      this.parts = [];
+      let l2 = 0, a2 = 0;
+      const u2 = t2.length - 1, d2 = this.parts, [f2, v2] = N(t2, i2);
+      if (this.el = _S.createElement(f2, e2), P.currentNode = this.el.content, 2 === i2 || 3 === i2) {
+        const t3 = this.el.content.firstChild;
+        t3.replaceWith(...t3.childNodes);
+      }
+      for (; null !== (r2 = P.nextNode()) && d2.length < u2; ) {
+        if (1 === r2.nodeType) {
+          if (r2.hasAttributes()) for (const t3 of r2.getAttributeNames()) if (t3.endsWith(h)) {
+            const i3 = v2[a2++], s2 = r2.getAttribute(t3).split(o), e3 = /([.?@])?(.*)/.exec(i3);
+            d2.push({ type: 1, index: l2, name: e3[2], strings: s2, ctor: "." === e3[1] ? I : "?" === e3[1] ? L : "@" === e3[1] ? z : H }), r2.removeAttribute(t3);
+          } else t3.startsWith(o) && (d2.push({ type: 6, index: l2 }), r2.removeAttribute(t3));
+          if (y.test(r2.tagName)) {
+            const t3 = r2.textContent.split(o), i3 = t3.length - 1;
+            if (i3 > 0) {
+              r2.textContent = s ? s.emptyScript : "";
+              for (let s2 = 0; s2 < i3; s2++) r2.append(t3[s2], c()), P.nextNode(), d2.push({ type: 2, index: ++l2 });
+              r2.append(t3[i3], c());
+            }
+          }
+        } else if (8 === r2.nodeType) if (r2.data === n) d2.push({ type: 2, index: l2 });
+        else {
+          let t3 = -1;
+          for (; -1 !== (t3 = r2.data.indexOf(o, t3 + 1)); ) d2.push({ type: 7, index: l2 }), t3 += o.length - 1;
+        }
+        l2++;
+      }
+    }
+    static createElement(t2, i2) {
+      const s2 = l.createElement("template");
+      return s2.innerHTML = t2, s2;
+    }
+  };
+  function M(t2, i2, s2 = t2, e2) {
+    if (i2 === E) return i2;
+    let h2 = void 0 !== e2 ? s2._$Co?.[e2] : s2._$Cl;
+    const o2 = a(i2) ? void 0 : i2._$litDirective$;
+    return h2?.constructor !== o2 && (h2?._$AO?.(false), void 0 === o2 ? h2 = void 0 : (h2 = new o2(t2), h2._$AT(t2, s2, e2)), void 0 !== e2 ? (s2._$Co ??= [])[e2] = h2 : s2._$Cl = h2), void 0 !== h2 && (i2 = M(t2, h2._$AS(t2, i2.values), h2, e2)), i2;
+  }
+  var R = class {
+    constructor(t2, i2) {
+      this._$AV = [], this._$AN = void 0, this._$AD = t2, this._$AM = i2;
+    }
+    get parentNode() {
+      return this._$AM.parentNode;
+    }
+    get _$AU() {
+      return this._$AM._$AU;
+    }
+    u(t2) {
+      const { el: { content: i2 }, parts: s2 } = this._$AD, e2 = (t2?.creationScope ?? l).importNode(i2, true);
+      P.currentNode = e2;
+      let h2 = P.nextNode(), o2 = 0, n2 = 0, r2 = s2[0];
+      for (; void 0 !== r2; ) {
+        if (o2 === r2.index) {
+          let i3;
+          2 === r2.type ? i3 = new k(h2, h2.nextSibling, this, t2) : 1 === r2.type ? i3 = new r2.ctor(h2, r2.name, r2.strings, this, t2) : 6 === r2.type && (i3 = new Z(h2, this, t2)), this._$AV.push(i3), r2 = s2[++n2];
+        }
+        o2 !== r2?.index && (h2 = P.nextNode(), o2++);
+      }
+      return P.currentNode = l, e2;
+    }
+    p(t2) {
+      let i2 = 0;
+      for (const s2 of this._$AV) void 0 !== s2 && (void 0 !== s2.strings ? (s2._$AI(t2, s2, i2), i2 += s2.strings.length - 2) : s2._$AI(t2[i2])), i2++;
+    }
+  };
+  var k = class _k {
+    get _$AU() {
+      return this._$AM?._$AU ?? this._$Cv;
+    }
+    constructor(t2, i2, s2, e2) {
+      this.type = 2, this._$AH = A, this._$AN = void 0, this._$AA = t2, this._$AB = i2, this._$AM = s2, this.options = e2, this._$Cv = e2?.isConnected ?? true;
+    }
+    get parentNode() {
+      let t2 = this._$AA.parentNode;
+      const i2 = this._$AM;
+      return void 0 !== i2 && 11 === t2?.nodeType && (t2 = i2.parentNode), t2;
+    }
+    get startNode() {
+      return this._$AA;
+    }
+    get endNode() {
+      return this._$AB;
+    }
+    _$AI(t2, i2 = this) {
+      t2 = M(this, t2, i2), a(t2) ? t2 === A || null == t2 || "" === t2 ? (this._$AH !== A && this._$AR(), this._$AH = A) : t2 !== this._$AH && t2 !== E && this._(t2) : void 0 !== t2._$litType$ ? this.$(t2) : void 0 !== t2.nodeType ? this.T(t2) : d(t2) ? this.k(t2) : this._(t2);
+    }
+    O(t2) {
+      return this._$AA.parentNode.insertBefore(t2, this._$AB);
+    }
+    T(t2) {
+      this._$AH !== t2 && (this._$AR(), this._$AH = this.O(t2));
+    }
+    _(t2) {
+      this._$AH !== A && a(this._$AH) ? this._$AA.nextSibling.data = t2 : this.T(l.createTextNode(t2)), this._$AH = t2;
+    }
+    $(t2) {
+      const { values: i2, _$litType$: s2 } = t2, e2 = "number" == typeof s2 ? this._$AC(t2) : (void 0 === s2.el && (s2.el = S.createElement(V(s2.h, s2.h[0]), this.options)), s2);
+      if (this._$AH?._$AD === e2) this._$AH.p(i2);
+      else {
+        const t3 = new R(e2, this), s3 = t3.u(this.options);
+        t3.p(i2), this.T(s3), this._$AH = t3;
+      }
+    }
+    _$AC(t2) {
+      let i2 = C.get(t2.strings);
+      return void 0 === i2 && C.set(t2.strings, i2 = new S(t2)), i2;
+    }
+    k(t2) {
+      u(this._$AH) || (this._$AH = [], this._$AR());
+      const i2 = this._$AH;
+      let s2, e2 = 0;
+      for (const h2 of t2) e2 === i2.length ? i2.push(s2 = new _k(this.O(c()), this.O(c()), this, this.options)) : s2 = i2[e2], s2._$AI(h2), e2++;
+      e2 < i2.length && (this._$AR(s2 && s2._$AB.nextSibling, e2), i2.length = e2);
+    }
+    _$AR(t2 = this._$AA.nextSibling, s2) {
+      for (this._$AP?.(false, true, s2); t2 !== this._$AB; ) {
+        const s3 = i(t2).nextSibling;
+        i(t2).remove(), t2 = s3;
+      }
+    }
+    setConnected(t2) {
+      void 0 === this._$AM && (this._$Cv = t2, this._$AP?.(t2));
+    }
+  };
+  var H = class {
+    get tagName() {
+      return this.element.tagName;
+    }
+    get _$AU() {
+      return this._$AM._$AU;
+    }
+    constructor(t2, i2, s2, e2, h2) {
+      this.type = 1, this._$AH = A, this._$AN = void 0, this.element = t2, this.name = i2, this._$AM = e2, this.options = h2, s2.length > 2 || "" !== s2[0] || "" !== s2[1] ? (this._$AH = Array(s2.length - 1).fill(new String()), this.strings = s2) : this._$AH = A;
+    }
+    _$AI(t2, i2 = this, s2, e2) {
+      const h2 = this.strings;
+      let o2 = false;
+      if (void 0 === h2) t2 = M(this, t2, i2, 0), o2 = !a(t2) || t2 !== this._$AH && t2 !== E, o2 && (this._$AH = t2);
+      else {
+        const e3 = t2;
+        let n2, r2;
+        for (t2 = h2[0], n2 = 0; n2 < h2.length - 1; n2++) r2 = M(this, e3[s2 + n2], i2, n2), r2 === E && (r2 = this._$AH[n2]), o2 ||= !a(r2) || r2 !== this._$AH[n2], r2 === A ? t2 = A : t2 !== A && (t2 += (r2 ?? "") + h2[n2 + 1]), this._$AH[n2] = r2;
+      }
+      o2 && !e2 && this.j(t2);
+    }
+    j(t2) {
+      t2 === A ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t2 ?? "");
+    }
+  };
+  var I = class extends H {
+    constructor() {
+      super(...arguments), this.type = 3;
+    }
+    j(t2) {
+      this.element[this.name] = t2 === A ? void 0 : t2;
+    }
+  };
+  var L = class extends H {
+    constructor() {
+      super(...arguments), this.type = 4;
+    }
+    j(t2) {
+      this.element.toggleAttribute(this.name, !!t2 && t2 !== A);
+    }
+  };
+  var z = class extends H {
+    constructor(t2, i2, s2, e2, h2) {
+      super(t2, i2, s2, e2, h2), this.type = 5;
+    }
+    _$AI(t2, i2 = this) {
+      if ((t2 = M(this, t2, i2, 0) ?? A) === E) return;
+      const s2 = this._$AH, e2 = t2 === A && s2 !== A || t2.capture !== s2.capture || t2.once !== s2.once || t2.passive !== s2.passive, h2 = t2 !== A && (s2 === A || e2);
+      e2 && this.element.removeEventListener(this.name, this, s2), h2 && this.element.addEventListener(this.name, this, t2), this._$AH = t2;
+    }
+    handleEvent(t2) {
+      "function" == typeof this._$AH ? this._$AH.call(this.options?.host ?? this.element, t2) : this._$AH.handleEvent(t2);
+    }
+  };
+  var Z = class {
+    constructor(t2, i2, s2) {
+      this.element = t2, this.type = 6, this._$AN = void 0, this._$AM = i2, this.options = s2;
+    }
+    get _$AU() {
+      return this._$AM._$AU;
+    }
+    _$AI(t2) {
+      M(this, t2);
+    }
+  };
+  var B = t.litHtmlPolyfillSupport;
+  B?.(S, k), (t.litHtmlVersions ??= []).push("3.3.3");
+  var D = (t2, i2, s2) => {
+    const e2 = s2?.renderBefore ?? i2;
+    let h2 = e2._$litPart$;
+    if (void 0 === h2) {
+      const t3 = s2?.renderBefore ?? null;
+      e2._$litPart$ = h2 = new k(i2.insertBefore(c(), t3), t3, void 0, s2 ?? {});
+    }
+    return h2._$AI(t2), h2;
+  };
+
+  // src/components/sections/common-section.ts
+  function createWeightController(label, values) {
+    const state = getGlobalState();
+    const config = getWeightControllerConfig(label) ?? getWeightControllerConfig(WeightControllerTypes.LBW);
+    const handleChangeWeightCheck = (e2) => {
+      const target = e2.target;
+      setWeight({
+        block: label,
+        value: state.weightState.weights[label].value,
+        checkState: target.checked
+      });
+    };
+    const handleChangeWeightSlider = (e2) => {
+      const target = e2.target;
+      const value = +target.value / 100;
+      let checkState = state.weightState.weights[label].checkState;
+      if (checkState !== void 0) {
+        checkState = true;
+      }
+      setWeight({
+        block: label,
+        value,
+        checkState
+      });
+    };
+    const handleChangeWeightNumber = (e2) => {
+      const target = e2.target;
+      const value = +target.value;
+      let checkState = state.weightState.weights[label].checkState;
+      if (checkState !== void 0) {
+        checkState = true;
+      }
+      setWeight({
+        block: label,
+        value,
+        checkState
+      });
+    };
+    const weightController = values[label];
+    const immediateSliderInput = (e2) => {
+      const target = e2.target;
+      const raw = +target.value / 100;
+      const wrapper = target.parentElement;
+      const numberInput = wrapper.querySelector("input.value");
+      if (numberInput) numberInput.value = raw.toString();
+    };
+    const immediateNumberInput = (e2) => {
+      const target = e2.target;
+      const wrapper = target.parentElement;
+      const slider = wrapper.querySelector("input.slider");
+      if (!slider) return;
+      const raw = +target.value;
+      if (isNaN(raw)) return;
+      let sliderMin = +slider.min;
+      let sliderMax = +slider.max;
+      const scaled = Math.round(raw * 100);
+      if (scaled < sliderMin) sliderMin = scaled;
+      if (scaled > sliderMax) sliderMax = scaled;
+      if (sliderMin !== +slider.min) slider.min = String(sliderMin);
+      if (sliderMax !== +slider.max) slider.max = String(sliderMax);
+      slider.value = String(scaled);
+    };
+    return b`
         <span>
-            <label>${e}</label>
-            ${o.weightState.weights[e].checkState!==void 0?k`<input type="checkbox" .checked=${o.weightState.weights[e].checkState} @input=${n} />`:""}
+            <label>${label}</label>
+            ${state.weightState.weights[label].checkState !== void 0 ? b`<input type="checkbox" .checked=${state.weightState.weights[label].checkState} @input=${handleChangeWeightCheck} />` : ""}
         </span>
         <div class="f f-c g-4">
             <input
                 class="slider"
                 type="range"
-                .min=${Math.round(l.sliderMin*100)}
-                .max=${Math.round(l.sliderMax*100)}
-                .step=${Math.round(r.step*100)}
-                .value=${Math.round(l.value*100)}
-                ?disabled=${I(o,e)}
-                @input=${i}
-                @change=${a}
+                .min=${Math.round(weightController.sliderMin * 100)}
+                .max=${Math.round(weightController.sliderMax * 100)}
+                .step=${Math.round(config.step * 100)}
+                .value=${Math.round(weightController.value * 100)}
+                ?disabled=${disabled(state, label)}
+                @input=${immediateSliderInput}
+                @change=${handleChangeWeightSlider}
             />
             <input
                 class="value"
                 type="number"
-                .value=${+l.value}
-                .step=${r.step}
-                ?disabled=${I(o,e)}
-                @input=${g}
-                @change=${s}
+                .value=${+weightController.value}
+                .step=${config.step}
+                ?disabled=${disabled(state, label)}
+                @input=${immediateNumberInput}
+                @change=${handleChangeWeightNumber}
             />
         </div>
-    `}var tt=!1,ot={x:0,y:0};function lo(e,t){let o=L(),r=O(o.loraName),n=c=>{tt=!0;let h=document.getElementById("weight-helper");if(!h)return;let p=h.getBoundingClientRect();ot={x:c.clientX-p.left,y:c.clientY-p.top},document.addEventListener("mousemove",a),document.addEventListener("mouseup",s)},a=c=>{if(!tt)return;let h=c.clientX-ot.x+window.scrollX,p=c.clientY-ot.y+window.scrollY;Ht(p,h)},s=()=>{tt=!1,document.removeEventListener("mousemove",a),document.removeEventListener("mouseup",s)},l=()=>{Ft()},i=()=>{Gt()},g=()=>{let c=Math.max(0,o.historyIndex-1),h=r[c],p=Be(h.loraParams,h.selectedModelType,h.selectedLoraBlockType),w=U(o.loraName,h.loraParams),b=G(h.selectedModelType,h.selectedLoraBlockType,o.lbwPresets,p.weights);Ge({historyIndex:c,weightState:p,locked:w,preset:b})},u=()=>{let c=Math.min(r.length-1,o.historyIndex+1),h=r[c],p=Be(h.loraParams,h.selectedModelType,h.selectedLoraBlockType),w=U(o.loraName,h.loraParams),b=G(h.selectedModelType,h.selectedLoraBlockType,o.lbwPresets,p.weights);Ge({historyIndex:c,weightState:p,locked:w,preset:b})};return k`
-        <header @mousedown=${n}>
+    `;
+  }
+
+  // src/components/sections/header-section.ts
+  var isDragging = false;
+  var offset = { x: 0, y: 0 };
+  function createHeaderSection(loraName, lock) {
+    const state = getGlobalState();
+    const histories = getHistories(state.loraName);
+    const handleMouseDown = (e2) => {
+      isDragging = true;
+      const el = document.getElementById("weight-helper");
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      offset = {
+        x: e2.clientX - rect.left,
+        y: e2.clientY - rect.top
+      };
+      document.addEventListener("mousemove", handleMouseMove);
+      document.addEventListener("mouseup", handleMouseUp);
+    };
+    const handleMouseMove = (e2) => {
+      if (!isDragging) return;
+      const x2 = e2.clientX - offset.x + window.scrollX;
+      const y2 = e2.clientY - offset.y + window.scrollY;
+      setPosition(y2, x2);
+    };
+    const handleMouseUp = () => {
+      isDragging = false;
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseup", handleMouseUp);
+    };
+    const handleClearHistory = () => {
+      clearHistory();
+    };
+    const handleToggleLockStatus = () => {
+      toggleLockStatus();
+    };
+    const handlePrevHistory = () => {
+      const newIndex = Math.max(0, state.historyIndex - 1);
+      const history = histories[newIndex];
+      const loraParams = createLoraParamsState(history.loraParams, history.selectedModelType, history.selectedLoraBlockType);
+      const locked = isLocked(state.loraName, history.loraParams);
+      const preset = getPreset(history.selectedModelType, history.selectedLoraBlockType, state.lbwPresets, loraParams.weights);
+      setHistory({ historyIndex: newIndex, weightState: loraParams, locked, preset });
+    };
+    const handleNextHistory = () => {
+      const newIndex = Math.min(histories.length - 1, state.historyIndex + 1);
+      const history = histories[newIndex];
+      const loraParams = createLoraParamsState(history.loraParams, history.selectedModelType, history.selectedLoraBlockType);
+      const locked = isLocked(state.loraName, history.loraParams);
+      const preset = getPreset(history.selectedModelType, history.selectedLoraBlockType, state.lbwPresets, loraParams.weights);
+      setHistory({ historyIndex: newIndex, weightState: loraParams, locked, preset });
+    };
+    return b`
+        <header @mousedown=${handleMouseDown}>
             <span>
-                <span class="lock ${t?"like":"unlike"}" style="${D(!o.weightState.xyzMode)}" @click=${i}>
+                <span class="lock ${lock ? "like" : "unlike"}" style="${getVisibilityStyle(!state.weightState.xyzMode)}" @click=${handleToggleLockStatus}>
                     <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                         <path
                             d="M21,10H19V7A7,7,0,0,0,5,7v3H3a1,1,0,0,0-1,1v9a4,4,0,0,0,4,4H18a4,4,0,0,0,4-4V11A1,1,0,0,0,21,10Zm-9,9.5A2.5,2.5,0,1,1,14.5,17,2.5,2.5,0,0,1,12,19.5ZM15,10H9V7a3,3,0,0,1,6,0v3Z"
                         ></path>
                     </svg>
                 </span>
-                <label class="name">${e}</label>
+                <label class="name">${loraName}</label>
             </span>
-            <div class="history" style="${z(r.length>1)}">
-                <a class="icon" @click=${l}>clear</a>
+            <div class="history" style="${getDisplayStyle(histories.length > 1)}">
+                <a class="icon" @click=${handleClearHistory}>clear</a>
                 <div class="page">
-                    <a class="icon" @click=${g} style="${D(o.historyIndex>0)}">&lt;</a>
-                    <label class="page-label">${o.historyIndex+1}/${r.length}</label>
-                    <a class="icon" @click=${u} style="${D(o.historyIndex<r.length-1)}">&gt;</a>
+                    <a class="icon" @click=${handlePrevHistory} style="${getVisibilityStyle(state.historyIndex > 0)}">&lt;</a>
+                    <label class="page-label">${state.historyIndex + 1}/${histories.length}</label>
+                    <a class="icon" @click=${handleNextHistory} style="${getVisibilityStyle(state.historyIndex < histories.length - 1)}">&gt;</a>
                 </div>
             </div>
         </header>
-    `}function co(){let e=L(),{blockGroups:t,weightState:o}=e,{selectedModelType:r,selectedLoraBlockType:n}=o,a=new Set(Q(r,n));return k`
+    `;
+  }
+
+  // src/components/sections/lbw-section.ts
+  function createLbwSection() {
+    const state = getGlobalState();
+    const { blockGroups, weightState } = state;
+    const { selectedModelType, selectedLoraBlockType } = weightState;
+    const maskedBlockSet = new Set(getMaskedLbwBlocks(selectedModelType, selectedLoraBlockType));
+    return b`
         <div class="lbw-column">
-            ${t.map(s=>k`
+            ${blockGroups.map(
+      (cols) => b`
                     <div class="f col g-2" style="display: flex">
-                        ${s.map(l=>k`
+                        ${cols.map(
+        (group) => b`
                                 <div class="border p f g-2 col">
-                                    ${xe(l).map(i=>a.has(i)&&o.weights[i]?k` <div class="f g-2">${me(i,o.weights)}</div> `:"")}
+                                    ${expandRange(group).map(
+          (blockLabel) => maskedBlockSet.has(blockLabel) && weightState.weights[blockLabel] ? b` <div class="f g-2">${createWeightController(blockLabel, weightState.weights)}</div> ` : ""
+        )}
                                 </div>
-                            `)}
+                            `
+      )}
                     </div>
-                `)}
+                `
+    )}
         </div>
-    `}function go(){let e=L(),t=a=>{let l=a.target.value,i=N(e.weightState.selectedModelType,l),g=$(e.weightState.selectedModelType,l),u=F(e.weightState.weights,i);Ve({selectedLoraBlockType:l,selectedModelType:e.weightState.selectedModelType,blockGroups:i,lbwPresets:g,weights:u})},o=a=>{let l=a.target.value,i=N(l,e.weightState.selectedLoraBlockType),g=$(l,e.weightState.selectedLoraBlockType),u=F(e.weightState.weights,i);Ve({selectedModelType:l,selectedLoraBlockType:e.weightState.selectedLoraBlockType,blockGroups:i,lbwPresets:g,weights:u})},r=()=>{Rt()},n=a=>{let s=a.target,l=s.value;if(l===""&&(l=e.preset,l===""))return;let i=$(e.weightState.selectedModelType,e.weightState.selectedLoraBlockType)[l].split(",").map(c=>+c),g={};Q(e.weightState.selectedModelType,e.weightState.selectedLoraBlockType).forEach((c,h)=>{g[c]={initValue:e.weightState.weights[c].initValue,value:i[h],sliderMin:Math.min(i[h],e.weightState.weights[c].sliderMin),sliderMax:Math.max(i[h],e.weightState.weights[c].sliderMax)}}),Vt({weights:g,preset:s.value})};return k`
+    `;
+  }
+
+  // src/components/sections/lora-settings-section.ts
+  function createLoraSettingsSection() {
+    const state = getGlobalState();
+    const handleChangeLoraBlockType = (e2) => {
+      const target = e2.target;
+      const selectedLoraBlockType = target.value;
+      const blockGroups = getLbwBlockGroups(state.weightState.selectedModelType, selectedLoraBlockType);
+      const lbwPresets = getLbwPresets(state.weightState.selectedModelType, selectedLoraBlockType);
+      const weights = mergeWeightsWithGroups(state.weightState.weights, blockGroups);
+      setModelInfo({
+        selectedLoraBlockType,
+        selectedModelType: state.weightState.selectedModelType,
+        blockGroups,
+        lbwPresets,
+        weights
+      });
+    };
+    const handleChangeModelType = (e2) => {
+      const target = e2.target;
+      const selectedModelType = target.value;
+      const blockGroups = getLbwBlockGroups(selectedModelType, state.weightState.selectedLoraBlockType);
+      const lbwPresets = getLbwPresets(selectedModelType, state.weightState.selectedLoraBlockType);
+      const weights = mergeWeightsWithGroups(state.weightState.weights, blockGroups);
+      setModelInfo({
+        selectedModelType,
+        selectedLoraBlockType: state.weightState.selectedLoraBlockType,
+        blockGroups,
+        lbwPresets,
+        weights
+      });
+    };
+    const handleToggleXyzMode = () => {
+      toggleXyzMode();
+    };
+    const handleApplyPresetWeights = (e2) => {
+      const target = e2.target;
+      let preset = target.value;
+      if (preset === "") {
+        preset = state.preset;
+        if (preset === "") {
+          return;
+        }
+      }
+      const presetValues = getLbwPresets(state.weightState.selectedModelType, state.weightState.selectedLoraBlockType)[preset].split(",").map((v2) => +v2);
+      const weights = {};
+      const maskedLbwBlocks = getMaskedLbwBlocks(state.weightState.selectedModelType, state.weightState.selectedLoraBlockType);
+      maskedLbwBlocks.forEach((block, i2) => {
+        weights[block] = {
+          initValue: state.weightState.weights[block].initValue,
+          value: presetValues[i2],
+          sliderMin: Math.min(presetValues[i2], state.weightState.weights[block].sliderMin),
+          sliderMax: Math.max(presetValues[i2], state.weightState.weights[block].sliderMax)
+        };
+      });
+      setPreset({
+        weights,
+        preset: target.value
+      });
+    };
+    return b`
         <div class="f g-2 f-end">
-            <select .value="${e.weightState.selectedModelType}" style="flex-grow: 1" ?disabled="${I(e)}" @change="${o}">
-                ${Object.entries(K).map(([a,s])=>k` <option value="${s}">${a}</option> `)}
+            <select .value="${state.weightState.selectedModelType}" style="flex-grow: 1" ?disabled="${disabled(state)}" @change="${handleChangeModelType}">
+                ${Object.entries(SELECTABLE_MODEL_TYPES).map(([name, modelType]) => b` <option value="${modelType}">${name}</option> `)}
             </select>
             <select
-                .value="${e.weightState.selectedLoraBlockType}"
+                .value="${state.weightState.selectedLoraBlockType}"
                 style="flex-grow: 1"
-                ?disabled="${I(e)}"
-                @change="${t}"
+                ?disabled="${disabled(state)}"
+                @change="${handleChangeLoraBlockType}"
             >
-                ${Object.entries(J).map(([a,s])=>k` <option value="${s}">${a}</option> `)}
+                ${Object.entries(SELECTABLE_LORA_BLOCK_TYPES).map(([name, loraBlockType]) => b` <option value="${loraBlockType}">${name}</option> `)}
             </select>
         </div>
         <div class="f g-2 f-end">
-            <select .value="${e.preset}" style="flex-grow: 1" ?disabled="${I(e)}" @change="${n}">
+            <select .value="${state.preset}" style="flex-grow: 1" ?disabled="${disabled(state)}" @change="${handleApplyPresetWeights}">
                 <option value=""></option>
-                ${Object.keys(e.lbwPresets).map(a=>k` <option value="${a}">${a}</option> `)}
+                ${Object.keys(state.lbwPresets).map((presetName) => b` <option value="${presetName}">${presetName}</option> `)}
             </select>
             <div class="p f g-2 f-end">
                 <div class="f g-2 f-end">
@@ -86,27 +2055,63 @@
                         id="wh:xyz"
                         value="XYZ"
                         type="checkbox"
-                        .checked="${e.weightState.xyzMode}"
-                        ?disabled="${I(e)}"
-                        @change="${r}"
+                        .checked="${state.weightState.xyzMode}"
+                        ?disabled="${disabled(state)}"
+                        @change="${handleToggleXyzMode}"
                     />
                     <label class="radio-label" for="wh:xyz">
-                        ${it(e.weightState.selectedModelType,e.weightState.selectedLoraBlockType)}
+                        ${getXyzLabel(state.weightState.selectedModelType, state.weightState.selectedLoraBlockType)}
                     </label>
                 </div>
             </div>
         </div>
-    `}function po(){let e=L(),t=()=>{if(e.uiState.isWaiting)return;let o=Pe();ce(!0),Ie(e.loraName,!0,o.signal).then(r=>{let n=e.weightState.selectedModelType;(!n||n===y.Unknown)&&(n=r.modelType??y.Unknown);let a=N(n,e.weightState.selectedLoraBlockType),s=F(e.weightState.weights,a);Ce({algorithm:r.algorithm||"Unknown",modelType:r.modelType||"Unknown",baseModel:r.baseModel||"Unknown",selectedModelType:n,usingBlocks:r.usingBlocks,blockGroups:a,lbwPresets:$(n,e.weightState.selectedLoraBlockType),weights:s})}).catch(r=>{r.name!=="AbortError"&&(console.error("Error fetching metadata:",r),ce(!1))})};return k`
+    `;
+  }
+
+  // src/components/sections/metadata-section.ts
+  function createMetadataSection() {
+    const state = getGlobalState();
+    const handleAnalyzeFull = () => {
+      if (state.uiState.isWaiting) {
+        return;
+      }
+      const metadataAbortController2 = resetMetadataAbortController();
+      setWaiting(true);
+      fetchMetadata(state.loraName, true, metadataAbortController2.signal).then((result) => {
+        let selectedModelType = state.weightState.selectedModelType;
+        if (!selectedModelType || selectedModelType === ModelTypes.Unknown) {
+          selectedModelType = result.modelType ?? ModelTypes.Unknown;
+        }
+        const blockGroups = getLbwBlockGroups(selectedModelType, state.weightState.selectedLoraBlockType);
+        const weights = mergeWeightsWithGroups(state.weightState.weights, blockGroups);
+        loadMetadata({
+          algorithm: result.algorithm || "Unknown",
+          modelType: result.modelType || "Unknown",
+          baseModel: result.baseModel || "Unknown",
+          selectedModelType,
+          usingBlocks: result.usingBlocks,
+          blockGroups,
+          lbwPresets: getLbwPresets(selectedModelType, state.weightState.selectedLoraBlockType),
+          weights
+        });
+      }).catch((error) => {
+        if (error.name !== "AbortError") {
+          console.error("Error fetching metadata:", error);
+          setWaiting(false);
+        }
+      });
+    };
+    return b`
         <span class="metadata">
             <span>
                 <span>Model</span>
-                <span>${e.metadataState?.modelType||"Unknown"}</span>
+                <span>${state.metadataState?.modelType || "Unknown"}</span>
             </span>
             <span>
                 <span>Base</span>
-                <span>${e.metadataState?.baseModel||"Unknown"}</span>
+                <span>${state.metadataState?.baseModel || "Unknown"}</span>
             </span>
-            <a class="icon mini svg" @click=${t}>
+            <a class="icon mini svg" @click=${handleAnalyzeFull}>
                 <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 492">
                     <g>
                         <path
@@ -121,61 +2126,365 @@
                 </svg>
             </a>
         </span>
-    `}function ho(e){let t=i=>{extraNetworksRequestMetadata(i,"lora",e.modelName)},o=i=>{extraNetworksEditUserMetadata(i,se(),"lora",e.modelName)},r=()=>{window.open(`https://civitai.com/models/${e.modelId}`,"_blank")},n=()=>{ze(!0)},a=()=>{ze(!1)},s=()=>{let i=se(),g=document.querySelector(`#${i}_prompt textarea`),u=document.querySelector(`#${i}_neg_prompt textarea`),c=ae();if(c===u||c!==g&&(g=c,u=void 0),!opts.weight_helper_using_execCommand)(()=>{let p=[{triggerWords:e.triggerWords,textarea:g},{triggerWords:e.negativeTriggerWords,textarea:u}];for(let{triggerWords:w,textarea:b}of p)if(w.length>0&&b){let f=w.join(", ");b.value&&(f=", "+f),b.value+=f}})();else{let h=()=>{let p=[{triggerWords:e.triggerWords,textarea:g},{triggerWords:e.negativeTriggerWords,textarea:u}];for(let{triggerWords:w,textarea:b}of p)if(w.length>0&&b){let f=w.join(", ");b.value&&(f=", "+f),b.focus();let M=b.value.length;b.setSelectionRange(M,M),document.execCommand("insertText",!1,f)}};Te(()=>{h()})}jt()},l=["preview-pane","card"];switch(opts.weight_helper_preview_position){case"Bottom Right":l.push("preview-bottom-right");break;case"Top Left":l.push("preview-top-left");break;case"Bottom Left":l.push("preview-bottom-left");break;default:l.push("preview-top-right");break}return k`
-        <div class="${l.join(" ")}" data-name="${e.modelName}">
-            <img class="preview" src="${e.thumbUrl}" style="height: ${opts.weight_helper_preview_height}px" />
-            <div class="action-row button-top" style="${D(!e.isDescriptionVisible)}">
-                ${e.modelName&&e.hasMetadata&&typeof extraNetworksRequestMetadata=="function"?k` <div class="metadata-btn card-btn" title="Show internal metadata" @click="${t}"></div> `:""}
-                ${e.modelName&&typeof extraNetworksEditUserMetadata=="function"?k` <div class="edit-btn card-btn" title="Edit metadata" @click="${o}"></div> `:""}
-                ${e.modelId?k` <div class="civitai-btn card-btn" title="Open civitai" @click="${r}"></div> `:""}
-                ${e.triggerWords.length>0||e.negativeTriggerWords.length>0?k`
+    `;
+  }
+
+  // src/components/sections/preview-section.ts
+  function createPreviewSection(preview) {
+    const handleShowMetadata = (e2) => {
+      extraNetworksRequestMetadata(e2, "lora", preview.modelName);
+    };
+    const handleEditMetadata = (e2) => {
+      extraNetworksEditUserMetadata(e2, getTabId(), "lora", preview.modelName);
+    };
+    const handleOpenCivitai = () => {
+      window.open(`https://civitai.com/models/${preview.modelId}`, "_blank");
+    };
+    const handleOpenPreviewDescription = () => {
+      setPreviewDescriptionVisible(true);
+    };
+    const handleClosePreviewDescription = () => {
+      setPreviewDescriptionVisible(false);
+    };
+    const handleInsertTriggerWords = () => {
+      const tabId = getTabId();
+      let promptTextarea = document.querySelector(`#${tabId}_prompt textarea`);
+      let negativeTextarea = document.querySelector(`#${tabId}_neg_prompt textarea`);
+      const textarea = getEditor();
+      if (textarea === negativeTextarea) {
+      } else if (textarea !== promptTextarea) {
+        promptTextarea = textarea;
+        negativeTextarea = void 0;
+      }
+      if (!opts.weight_helper_using_execCommand) {
+        const insert = () => {
+          const zipped = [
+            { triggerWords: preview.triggerWords, textarea: promptTextarea },
+            { triggerWords: preview.negativeTriggerWords, textarea: negativeTextarea }
+          ];
+          for (const { triggerWords, textarea: textarea2 } of zipped) {
+            if (triggerWords.length > 0 && textarea2) {
+              let words = triggerWords.join(", ");
+              if (textarea2.value) words = ", " + words;
+              textarea2.value += words;
+            }
+          }
+        };
+        insert();
+      } else {
+        const insert = () => {
+          const zipped = [
+            { triggerWords: preview.triggerWords, textarea: promptTextarea },
+            { triggerWords: preview.negativeTriggerWords, textarea: negativeTextarea }
+          ];
+          for (const { triggerWords, textarea: textarea2 } of zipped) {
+            if (triggerWords.length > 0 && textarea2) {
+              let words = triggerWords.join(", ");
+              if (textarea2.value) words = ", " + words;
+              textarea2.focus();
+              const eolIndex = textarea2.value.length;
+              textarea2.setSelectionRange(eolIndex, eolIndex);
+              document.execCommand("insertText", false, words);
+            }
+          }
+        };
+        withoutPromptAssist(() => {
+          insert();
+        });
+      }
+      hideTagInsertButton();
+    };
+    const classNames = ["preview-pane", "card"];
+    switch (opts.weight_helper_preview_position) {
+      case "Bottom Right":
+        classNames.push("preview-bottom-right");
+        break;
+      case "Top Left":
+        classNames.push("preview-top-left");
+        break;
+      case "Bottom Left":
+        classNames.push("preview-bottom-left");
+        break;
+      default:
+        classNames.push("preview-top-right");
+        break;
+    }
+    return b`
+        <div class="${classNames.join(" ")}" data-name="${preview.modelName}">
+            <img class="preview" src="${preview.thumbUrl}" style="height: ${opts.weight_helper_preview_height}px" />
+            <div class="action-row button-top" style="${getVisibilityStyle(!preview.isDescriptionVisible)}">
+                ${preview.modelName && preview.hasMetadata && typeof extraNetworksRequestMetadata === "function" ? b` <div class="metadata-btn card-btn" title="Show internal metadata" @click="${handleShowMetadata}"></div> ` : ""}
+                ${preview.modelName && typeof extraNetworksEditUserMetadata === "function" ? b` <div class="edit-btn card-btn" title="Edit metadata" @click="${handleEditMetadata}"></div> ` : ""}
+                ${preview.modelId ? b` <div class="civitai-btn card-btn" title="Open civitai" @click="${handleOpenCivitai}"></div> ` : ""}
+                ${preview.triggerWords.length > 0 || preview.negativeTriggerWords.length > 0 ? b`
                           <div
                               class="add-trigger-btn card-btn"
                               title="Add trigger words"
-                              @click="${s}"
-                              style="${z(e.isTagInsertButtonVisible)}"
+                              @click="${handleInsertTriggerWords}"
+                              style="${getDisplayStyle(preview.isTagInsertButtonVisible)}"
                           ></div>
-                      `:""}
+                      ` : ""}
             </div>
 
-            ${e.description?k`
-                      <div class="action-row button-bottom" style="${D(!e.isDescriptionVisible)}">
-                          <div class="card-btn note-btn" @click="${n}"></div>
+            ${preview.description ? b`
+                      <div class="action-row button-bottom" style="${getVisibilityStyle(!preview.isDescriptionVisible)}">
+                          <div class="card-btn note-btn" @click="${handleOpenPreviewDescription}"></div>
                       </div>
-                      <textarea class="description" style="${D(e.isDescriptionVisible)}">
-                    ${e.description}
+                      <textarea class="description" style="${getVisibilityStyle(preview.isDescriptionVisible)}">
+                    ${preview.description}
                 </textarea
                       >
                       <div
                           class="card-btn description-close-btn"
-                          style="${D(e.isDescriptionVisible)}"
-                          @click="${a}"
+                          style="${getVisibilityStyle(preview.isDescriptionVisible)}"
+                          @click="${handleClosePreviewDescription}"
                       ></div>
-                  `:""}
+                  ` : ""}
         </div>
-    `}var uo=!1;function fo(){let e=L(),{uiState:t,weightState:o,lock:r}=e;uo||(_o(),uo=!0);let n=`transform: scale(${t.scale}); ${z(t.isVisible)}`;return k`
-        <div id="weight-helper" class="${e.uiState.isWaiting?"waiting":""}" style="${n}">
-            ${lo(e.loraName,r)} ${po()}
-            ${o.weights[m.TENC]&&k`<section class="border p">${me(m.TENC,o.weights)}</section>`}
-            ${[m.UNET,m.START,m.STOP].filter(a=>!!o.weights[a]).map(a=>k`<section
-                            class="border p"
-                            style="${z(!t.isMoreButtonVisible||o.weights[a].initCheckState||o.weights[a].initValue!==T(a).default)}"
-                        >
-                            ${me(a,o.weights)}
-                        </section>`)}
+    `;
+  }
 
-            <button style="${t.isMoreButtonVisible?"":"display: none"}" ?disabled="${I(e)}" @click="${()=>Xt()}">
+  // src/components/ui-template.ts
+  var isEventListenersInitialized = false;
+  function createUITemplate() {
+    const state = getGlobalState();
+    const { uiState, weightState, lock } = state;
+    if (!isEventListenersInitialized) {
+      setupEventListeners();
+      isEventListenersInitialized = true;
+    }
+    const containerStyle = `transform: scale(${uiState.scale}); ${getDisplayStyle(uiState.isVisible)}`;
+    return b`
+        <div id="weight-helper" class="${state.uiState.isWaiting ? "waiting" : ""}" style="${containerStyle}">
+            ${createHeaderSection(state.loraName, lock)} ${createMetadataSection()}
+            ${weightState.weights[WeightControllerTypes.TENC] && b`<section class="border p">${createWeightController(WeightControllerTypes.TENC, weightState.weights)}</section>`}
+            ${[WeightControllerTypes.UNET, WeightControllerTypes.START, WeightControllerTypes.STOP].filter((wt) => !!weightState.weights[wt]).map(
+      (weightType) => b`<section
+                            class="border p"
+                            style="${getDisplayStyle(
+        !uiState.isMoreButtonVisible || weightState.weights[weightType].initCheckState || weightState.weights[weightType].initValue !== getWeightControllerConfig(weightType).default
+      )}"
+                        >
+                            ${createWeightController(weightType, weightState.weights)}
+                        </section>`
+    )}
+
+            <button style="${uiState.isMoreButtonVisible ? "" : "display: none"}" ?disabled="${disabled(state)}" @click="${() => hideMoreButton()}">
                 show more options
             </button>
 
             <section class="border p">
                 <label>LBW</label>
-                <div class="f col g-4 w-fill">${go()} ${co()}</div>
+                <div class="f col g-4 w-fill">${createLoraSettingsSection()} ${createLbwSection()}</div>
             </section>
 
-            ${e.previewState.modelName?ho(e.previewState):""}
+            ${state.previewState.modelName ? createPreviewSection(state.previewState) : ""}
         </div>
-    `}function _o(){let e=()=>{let s=L();s.uiState.isVisible&&(Se(),le(s))},t=s=>{let l=L();if(l.uiState.isVisible){s.preventDefault(),Se(),le(l);return}let i=It(s);i&&(s.preventDefault(),Bo(i))},o=s=>{let l=L();if(l.uiState.isVisible){let i=document.getElementById("weight-helper");if(!i)return;let g=se();if(s){let u=s.target;if(i.contains(u)||u.id===`${g}_token_button`||u.id===`${g}_lora_edit_user_metadata_button`||u.className==="global-popup-close")return;if(u.id.indexOf("_interrupt")>0){Se();return}}Se(),le(l)}},r=s=>{if(s.key==="Escape"){let l=L();Ao(l)}};gradioApp().querySelectorAll("button:is([id*='_generate'])").forEach(s=>{s.addEventListener("click",e,!0)}),gradioApp().querySelectorAll("*:is([id*='_toprow'] [id*='_prompt'], .prompt) textarea").forEach(s=>{s.addEventListener("contextmenu",t)}),document.addEventListener("click",o),document.addEventListener("keyup",r)}var mo=!1;function So(e){et(fo(),e),mo||(Wt(()=>{et(fo(),e)}),Nt(t=>{let o=e.querySelector("#weight-helper");o&&(o.style.top=t.top+"px",o.style.left=t.left+"px")}),mo=!0)}function Bo(e){let{tabId:t,textarea:o,selectionStart:r,selectionEnd:n,namespace:a,loraName:s,loraParams:l,top:i,left:g}=e;Lt(t),Ct(o),$t(r),Me(n),Bt(o.value.substring(r,n)),At(t),Et(t),T(m.START).max=ke(),T(m.STOP).max=ke(),T(m.STOP).default=ke();let u=document.getElementById("weight-helper").getBoundingClientRect(),c=window.innerHeight-u.bottom,h=i;c<0&&(u.top<0?h=window.scrollY:h+=c);let p=Zt(a,s,l);Dt(p);let w=document.getElementById("weight-helper");if(w&&(w.style.top=h+"px",w.style.left=g+"px"),!p.metadataState){let b=Pe();Ie(s,!1,b.signal).then(f=>{let M=p.weightState.selectedModelType;(!M||M===y.Unknown)&&(M=f.modelType??y.Unknown);let C=p.weightState.selectedLoraBlockType,W=N(M,C),q=F(p.weightState.weights,W),Ue={...p.weightState,selectedModelType:M,selectedLoraBlockType:C},bo=_(p.loraName,Ue).loraParams;p.weightState.xyzMode||(ee(s,{loraParams:bo,selectedLoraBlockType:C,selectedModelType:M}),zt(O(s).length-1)),Ce({algorithm:f.algorithm||"Unknown",modelType:f.modelType||"Unknown",baseModel:f.baseModel||"Unknown",selectedModelType:M,usingBlocks:f.usingBlocks,blockGroups:W,lbwPresets:$(M,p.weightState.selectedLoraBlockType),weights:q})}).catch(f=>{f.name!=="AbortError"&&(console.error("Error fetching metadata:",f),ce(!1))})}if(!p.previewState.modelId){let b=qt();Kt(s,b.signal).then(async f=>{f.thumbUrl!==be&&(f.thumbUrl=f.thumbUrl),bt(s,f),Yt(f)}).catch(f=>{f.name!=="AbortError"&&console.error("Error fetching metadata:",f)})}}function Se(){let e=_e();Ot(e)}function Ao(e){opts.weight_helper_using_execCommand||le(e,!0),Se()}var Ne,Eo=new Promise(e=>{Ne=e});pt();onUiLoaded(()=>{if(!gradioApp().querySelector("#lbw_ratiospreset"))return;let o=[...getComputedStyle(document.documentElement).getPropertyValue("--body-text-color").trim().slice(1).match(/.{1,2}/g).map(r=>parseInt(r,16)),.3];document.documentElement.style.setProperty("--weight-helper-shadow",`rgba(${o.join(",")})`),document.documentElement.style.setProperty("--weight-helper-slider_size",String(opts.weight_helper_slider_length)),Eo.then(()=>{let r=document.createElement("div");r.id="weight-helper-container",gradioApp().appendChild(r),at(),Ut(_e()),So(r)})});onOptionsChanged(()=>{Ne&&(Ne(!0),Ne=null)});})();
+    `;
+  }
+  function setupEventListeners() {
+    const handleClickGenButton = () => {
+      const state = getGlobalState();
+      if (state.uiState.isVisible) {
+        closeWeightHelperContext();
+        syncEditorWithState(state);
+      }
+    };
+    const handleRightClickTextarea = (e2) => {
+      const state = getGlobalState();
+      if (state.uiState.isVisible) {
+        e2.preventDefault();
+        closeWeightHelperContext();
+        syncEditorWithState(state);
+        return;
+      }
+      const loraDefine = getLoraDefineFromEditor(e2);
+      if (loraDefine) {
+        e2.preventDefault();
+        openWeightHelperContext(loraDefine);
+      }
+    };
+    const handleClickAnyware = (e2) => {
+      const state = getGlobalState();
+      if (state.uiState.isVisible) {
+        const contextMenuElement = document.getElementById("weight-helper");
+        if (!contextMenuElement) return;
+        const tabId = getTabId();
+        if (e2) {
+          const target = e2.target;
+          if (contextMenuElement.contains(target)) return;
+          if (target.id === `${tabId}_token_button`) return;
+          if (target.id === `${tabId}_lora_edit_user_metadata_button`) return;
+          if (target.className === "global-popup-close") return;
+          if (target.id.indexOf("_interrupt") > 0) {
+            closeWeightHelperContext();
+            return;
+          }
+        }
+        closeWeightHelperContext();
+        syncEditorWithState(state);
+      }
+    };
+    const handleKeyupAnyware = (e2) => {
+      if (e2.key === "Escape") {
+        const state = getGlobalState();
+        cancelWeightHelperContext(state);
+      }
+    };
+    const genButtons = gradioApp().querySelectorAll("button:is([id*='_generate'])");
+    genButtons.forEach((genBtn) => {
+      genBtn.addEventListener("click", handleClickGenButton, true);
+    });
+    const textareas = gradioApp().querySelectorAll("*:is([id*='_toprow'] [id*='_prompt'], .prompt) textarea");
+    textareas.forEach((textarea) => {
+      textarea.addEventListener("contextmenu", handleRightClickTextarea);
+    });
+    document.addEventListener("click", handleClickAnyware);
+    document.addEventListener("keyup", handleKeyupAnyware);
+  }
+  var isStateWatchingInitialized = false;
+  function renderUI(container) {
+    D(createUITemplate(), container);
+    if (!isStateWatchingInitialized) {
+      subscribeToStateChanges(() => {
+        D(createUITemplate(), container);
+      });
+      subscribeToPositionChanges((pos) => {
+        const el = container.querySelector("#weight-helper");
+        if (!el) return;
+        el.style.top = pos.top + "px";
+        el.style.left = pos.left + "px";
+      });
+      isStateWatchingInitialized = true;
+    }
+  }
+  function openWeightHelperContext(loraDefine) {
+    const { tabId, textarea, selectionStart, selectionEnd, namespace, loraName, loraParams, top, left } = loraDefine;
+    setTabId(tabId);
+    setEditor(textarea);
+    setSelectionStart(selectionStart);
+    setSelectionEnd(selectionEnd);
+    setLoraDefineString(textarea.value.substring(selectionStart, selectionEnd));
+    loadStep(tabId);
+    loadLbwPresets(tabId);
+    getWeightControllerConfig(WeightControllerTypes.START).max = getStep();
+    getWeightControllerConfig(WeightControllerTypes.STOP).max = getStep();
+    getWeightControllerConfig(WeightControllerTypes.STOP).default = getStep();
+    const rect = document.getElementById("weight-helper").getBoundingClientRect();
+    const diffBottom = window.innerHeight - rect.bottom;
+    let arrangedTop = top;
+    if (diffBottom < 0) {
+      if (rect.top < 0) {
+        arrangedTop = window.scrollY;
+      } else {
+        arrangedTop += diffBottom;
+      }
+    }
+    const props = createWeightHelperState(namespace, loraName, loraParams);
+    openContext(props);
+    const container = document.getElementById("weight-helper");
+    if (container) {
+      container.style.top = arrangedTop + "px";
+      container.style.left = left + "px";
+    }
+    if (!props.metadataState) {
+      const metadataAbortController2 = resetMetadataAbortController();
+      fetchMetadata(loraName, false, metadataAbortController2.signal).then((result) => {
+        let selectedModelType = props.weightState.selectedModelType;
+        if (!selectedModelType || selectedModelType === ModelTypes.Unknown) {
+          selectedModelType = result.modelType ?? ModelTypes.Unknown;
+        }
+        const selectedLoraBlockType = props.weightState.selectedLoraBlockType;
+        const blockGroups = getLbwBlockGroups(selectedModelType, selectedLoraBlockType);
+        const weights = mergeWeightsWithGroups(props.weightState.weights, blockGroups);
+        const weightState = {
+          ...props.weightState,
+          selectedModelType,
+          selectedLoraBlockType
+        };
+        const loraParams2 = getOutputStrings(props.loraName, weightState).loraParams;
+        if (!props.weightState.xyzMode) {
+          addHistory(loraName, {
+            loraParams: loraParams2,
+            selectedLoraBlockType,
+            selectedModelType
+          });
+          setHistoryIndex(getHistories(loraName).length - 1);
+        }
+        loadMetadata({
+          algorithm: result.algorithm || "Unknown",
+          modelType: result.modelType || "Unknown",
+          baseModel: result.baseModel || "Unknown",
+          selectedModelType,
+          usingBlocks: result.usingBlocks,
+          blockGroups,
+          lbwPresets: getLbwPresets(selectedModelType, props.weightState.selectedLoraBlockType),
+          weights
+        });
+      }).catch((error) => {
+        if (error.name !== "AbortError") {
+          console.error("Error fetching metadata:", error);
+          setWaiting(false);
+        }
+      });
+    }
+    if (!props.previewState.modelId) {
+      const previewAbortController2 = resetPreviewAbortController();
+      fetchPreviewData(loraName, previewAbortController2.signal).then(async (result) => {
+        if (result.thumbUrl !== CARD_NO_IMAGE_PATH) {
+          result.thumbUrl = result.thumbUrl;
+        }
+        setPreviewCache(loraName, result);
+        loadPreviewData(result);
+      }).catch((error) => {
+        if (error.name !== "AbortError") {
+          console.error("Error fetching metadata:", error);
+        }
+      });
+    }
+  }
+  function closeWeightHelperContext() {
+    const weightHelperState = createWeightHelperInitState();
+    closeContext(weightHelperState);
+  }
+  function cancelWeightHelperContext(state) {
+    if (!opts.weight_helper_using_execCommand) {
+      syncEditorWithState(state, true);
+    }
+    closeWeightHelperContext();
+  }
+
+  // src/index.ts
+  var resolveInitialized;
+  var initializedPromise = new Promise((resolve) => {
+    resolveInitialized = resolve;
+  });
+  loadLocalStorage();
+  onUiLoaded(() => {
+    if (!gradioApp().querySelector("#lbw_ratiospreset")) {
+      return;
+    }
+    const textColor = getComputedStyle(document.documentElement).getPropertyValue("--body-text-color").trim();
+    const textColorRgb = textColor.slice(1).match(/.{1,2}/g).map((hex) => parseInt(hex, 16));
+    const textColorRgba = [...textColorRgb, 0.3];
+    document.documentElement.style.setProperty("--weight-helper-shadow", `rgba(${textColorRgba.join(",")})`);
+    document.documentElement.style.setProperty("--weight-helper-slider_size", String(opts.weight_helper_slider_length));
+    initializedPromise.then(() => {
+      const weightHelperContainer = document.createElement("div");
+      weightHelperContainer.id = "weight-helper-container";
+      gradioApp().appendChild(weightHelperContainer);
+      initialize();
+      initializeGlobalState(createWeightHelperInitState());
+      renderUI(weightHelperContainer);
+    });
+  });
+  onOptionsChanged(() => {
+    if (resolveInitialized) {
+      resolveInitialized(true);
+      resolveInitialized = null;
+    }
+  });
+})();
 /*! Bundled license information:
 
 lit-html/lit-html.js:
@@ -185,4 +2494,3 @@ lit-html/lit-html.js:
    * SPDX-License-Identifier: BSD-3-Clause
    *)
 */
-//# sourceMappingURL=weight_helper.js.map

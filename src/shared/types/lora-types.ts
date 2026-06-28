@@ -15,6 +15,7 @@ export const ModelTypes = {
     SD: 'SD',
     SDXL: 'SDXL',
     Flux: 'Flux',
+    Anima: 'Anima',
     Unknown: 'Unknown',
 } as const;
 export type ModelTypes = (typeof ModelTypes)[keyof typeof ModelTypes];

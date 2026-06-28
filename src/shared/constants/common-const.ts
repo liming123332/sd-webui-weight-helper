@@ -92,12 +92,21 @@ const BASE_MODEL_TYPE = {
         'S37',
         'OUT',
     ],
+    ANIMA: [
+        'BASE',
+        'TE',
+        'B00', 'B01', 'B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B08', 'B09',
+        'B10', 'B11', 'B12', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19',
+        'B20', 'B21', 'B22', 'B23', 'B24', 'B25', 'B26', 'B27',
+        'OUT',
+    ],
 };
 
 export const LBW_BLOCKS = {
     [ModelTypes.SD]: BASE_MODEL_TYPE.STABLE_DIFFUSION,
     [ModelTypes.SDXL]: BASE_MODEL_TYPE.STABLE_DIFFUSION,
     [ModelTypes.Flux]: BASE_MODEL_TYPE.BLACK_FOREST_LABS,
+    [ModelTypes.Anima]: BASE_MODEL_TYPE.ANIMA,
     [ModelTypes.Unknown]: [],
 };
 
@@ -126,6 +135,11 @@ export const lbwMaskDefine = {
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
     },
+    [ModelTypes.Anima]: {
+        [LoraBlockTypes.lora]: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [LoraBlockTypes.lycoris]: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [LoraBlockTypes.Unknown]: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    },
     [ModelTypes.Unknown]: {
         [LoraBlockTypes.lora]: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
         [LoraBlockTypes.lycoris]: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -149,6 +163,11 @@ export const XYZ_PRESETS = {
         [LoraBlockTypes.lycoris]: 'XYZ(19)',
         [LoraBlockTypes.Unknown]: 'XYZ(19)',
     },
+    [ModelTypes.Anima]: {
+        [LoraBlockTypes.lora]: 'XYZ(31)',
+        [LoraBlockTypes.lycoris]: 'XYZ(31)',
+        [LoraBlockTypes.Unknown]: 'XYZ(31)',
+    },
     [ModelTypes.Unknown]: {
         [LoraBlockTypes.lora]: 'XYZ(17)',
         [LoraBlockTypes.lycoris]: 'XYZ(26)',
@@ -161,6 +180,7 @@ export const SELECTABLE_MODEL_TYPES = {
     SD: ModelTypes.SD,
     SDXL: ModelTypes.SDXL,
     Flux: ModelTypes.Flux,
+    Anima: ModelTypes.Anima,
 };
 
 export const SELECTABLE_LORA_BLOCK_TYPES = {

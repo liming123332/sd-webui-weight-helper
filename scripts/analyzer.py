@@ -26,6 +26,8 @@ def get_model_type(lora) -> Optional[str]:
                 return "SDXL"
             elif "flux" in base_model_version:
                 return "Flux"
+            elif "anima" in base_model_version or "wan" in base_model_version:
+                return "Anima"
             return None
     return None
 
@@ -149,6 +151,11 @@ def get_blocks(lora_on_disk, force):
         if len(keys_tmp) > 0:
             # TODO SD3? 38 blocks
             return None
+
+        keys_tmp = [k for k in keys if re.match(r"^lora_unet_blocks_\d+_", k)]
+        if len(keys_tmp) > 0:
+            nums = sorted({int(re.match(r"^lora_unet_blocks_(\d+)_", k).group(1)) for k in keys_tmp})
+            return ["BASE", "TE"] + [f"B{n:02}" for n in nums] + ["OUT"]
 
     keys = [k for k in baseKeys if "transformer_blocks" in k and "attentions" in k]
     if len(keys) > 0:

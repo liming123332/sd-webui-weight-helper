@@ -63,6 +63,11 @@ const lbwGroupConfig = {
         [LoraBlockTypes.lycoris]: [['CLIP', 'T5', 'IN', 'OUT'], ['D00-D18'], ['S00-S18'], ['S19-S37']],
         [LoraBlockTypes.Unknown]: [[]] as string[][],
     },
+    [ModelTypes.Anima]: {
+        [LoraBlockTypes.lora]: [['BASE', 'TE', 'OUT'], ['B00-B13'], ['B14-B27']],
+        [LoraBlockTypes.lycoris]: [['BASE', 'TE', 'OUT'], ['B00-B13'], ['B14-B27']],
+        [LoraBlockTypes.Unknown]: [[]] as string[][],
+    },
     [ModelTypes.Unknown]: {
         [LoraBlockTypes.lora]: [[]] as string[][],
         [LoraBlockTypes.lycoris]: [[]] as string[][],
@@ -77,7 +82,7 @@ const lbwGroupConfig = {
 export function initialize() {
     const optBlockPattern = /((BASE|MID|M00|CLIP|T5|(IN|OUT|D|S)[0-9]{2}(-(IN|OUT|D|S)[0-9]{2})?) *(, *|$))+/;
     for (const modelType of Object.values(SELECTABLE_MODEL_TYPES)) {
-        if (modelType === ModelTypes.Unknown || modelType === ModelTypes.Flux) continue;
+        if (modelType === ModelTypes.Unknown || modelType === ModelTypes.Flux || modelType === ModelTypes.Anima) continue;
         for (const loraBlockType of Object.values(SELECTABLE_LORA_BLOCK_TYPES)) {
             if (loraBlockType === LoraBlockTypes.Unknown) continue;
             try {

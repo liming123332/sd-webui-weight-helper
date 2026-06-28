@@ -34,6 +34,8 @@ def get_metadata(key, force) -> dict[str, Optional[str]]:
             ret["usingBlocks"] = analyzer.get_blocks(lora_on_disk, force)
         except Exception:
             pass
+    if ret["modelType"] is None and ret["usingBlocks"] and any(b.startswith("B") and b[1:].isdigit() for b in ret["usingBlocks"]):
+        ret["modelType"] = "Anima"
     return ret
 
 
